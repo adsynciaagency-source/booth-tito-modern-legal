@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Servicios & Precios 2026 · AdSync AI Agency</title>
+<style>
+/*
+VOICE: propuesta comercial AdSync — directa, de autoridad, por módulos
+IDEA: carpeta impresa carta (8.5x11) que Tony enseña en la cita
+PICTURE: portada oscura con los 3 módulos; precios grandes por módulo
+COLOUR/TYPE: navy AdSync, dorado, cian y verde; Inter
+LAYOUT: 9 hojas: portada, M1 (2), M2, M3 (2), accesos, guía, pagos
+*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#091A2C;--bg2:#0D2040;--bg3:#071425;
+  --gold:#F59E0B;--cyan:#00C6FF;--green:#10B981;
+  --white:#FFFFFF;--m1:rgba(255,255,255,0.55);--m2:rgba(255,255,255,0.75);
+  --bd:rgba(255,255,255,0.07);--bd2:rgba(255,255,255,0.13);
+}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#0D1B2E;color:var(--white);font-size:12px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px 0;}
+.page{width:8.5in;height:11in;overflow:hidden;background:var(--bg);margin:0 auto 20px;display:flex;flex-direction:column;box-shadow:0 6px 40px rgba(0,0,0,0.55);position:relative;}
+@media print{@page{size:8.5in 11in;margin:0;}body{background:#091A2C;margin:0;padding:0;}.page{margin:0!important;box-shadow:none!important;page-break-after:always;break-after:page;}}
+@media screen and (max-width:860px){.page{zoom:calc(100vw / 8.5in);}}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:13px 44px;border-bottom:1px solid var(--bd);flex-shrink:0;}
+.ph-badge{font-size:8px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(245,158,11,.3);padding:4px 13px;border-radius:100px;}
+.logo-svg{width:110px;height:30px;flex-shrink:0;}
+.pb{flex:1;padding:20px 44px 16px;display:flex;flex-direction:column;overflow:hidden;}
+.pf{padding:8px 44px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;font-size:8.5px;color:rgba(255,255,255,.28);flex-shrink:0;}
+.ey{font-size:8.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.ey.c{color:var(--cyan);}
+.st{font-size:24px;font-weight:800;line-height:1.15;margin-bottom:5px;}
+.mb{display:inline-flex;align-items:center;padding:3px 10px;border-radius:5px;font-size:8px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:8px;width:fit-content;}
+.mb.gold{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.22);color:var(--gold);}
+.mb.g{background:rgba(16,185,129,.09);border:1px solid rgba(16,185,129,.2);color:var(--green);}
+.mb.c{background:rgba(0,198,255,.09);border:1px solid rgba(0,198,255,.2);color:var(--cyan);}
+.phb{background:var(--bg2);border:1px solid var(--bd2);border-radius:9px;padding:14px 22px;margin:10px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;}
+.phb h3{font-size:14px;font-weight:700;margin-bottom:3px;}
+.phb .sub{font-size:10px;color:var(--m1);}
+.plg{font-size:26px;font-weight:900;color:var(--green);white-space:nowrap;text-align:right;line-height:1.1;}
+.plg small{display:block;font-size:9px;font-weight:400;color:var(--m1);margin-top:2px;}
+.tg{display:inline-block;font-size:7.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:2px 6px;border-radius:3px;margin-bottom:4px;}
+.tg-m{background:rgba(16,185,129,.12);color:var(--green);}
+.tg-s{background:rgba(255,255,255,.06);color:var(--m2);}
+.tg-c{background:rgba(0,198,255,.1);color:var(--cyan);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin:7px 0;}
+.fc{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:12px;}
+.fc h4{font-size:11.5px;font-weight:700;margin-bottom:4px;}
+.fc p{font-size:10.5px;color:var(--m2);line-height:1.5;}
+.ci{background:var(--bg2);border:1px solid var(--bd);border-radius:6px;padding:6px 10px;font-size:10px;color:var(--m2);display:flex;align-items:center;gap:6px;}
+.ci::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0;}
+.opt{background:var(--bg2);border:1px solid var(--bd2);border-radius:9px;padding:16px;}
+.opt-lbl{font-size:8px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--m1);margin-bottom:7px;}
+.opt h3{font-size:13px;font-weight:700;margin-bottom:5px;line-height:1.3;}
+.opt p{font-size:10.5px;color:var(--m2);margin-bottom:10px;line-height:1.55;}
+.op{font-size:26px;font-weight:900;color:var(--green);}
+.ops{font-size:9.5px;color:var(--m1);margin-bottom:9px;display:block;}
+.opt ul{list-style:none;display:flex;flex-direction:column;gap:4px;}
+.opt ul li{font-size:10.5px;color:var(--m2);display:flex;align-items:flex-start;gap:6px;line-height:1.35;}
+.opt ul li::before{content:"✓";color:var(--green);font-weight:700;flex-shrink:0;}
+.sb{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:12px 16px;margin:9px 0;}
+.sb-row{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:7px;}
+.sb h3{font-size:13px;font-weight:700;margin-bottom:3px;}
+.sb .desc{font-size:10px;color:var(--m1);line-height:1.55;}
+.sbp{text-align:right;flex-shrink:0;}
+.sbp .p{font-size:22px;font-weight:900;color:var(--green);display:block;}
+.sbp small{font-size:9px;color:var(--m1);}
+.cks{display:flex;flex-wrap:wrap;gap:5px 10px;}
+.cks span{font-size:10px;color:var(--m2);display:flex;align-items:center;gap:4px;}
+.cks span::before{content:"✓";color:var(--green);font-weight:700;}
+.no{border-radius:7px;padding:9px 13px;margin:7px 0;display:flex;gap:9px;align-items:flex-start;border-left:3px solid;}
+.no.go{background:rgba(245,158,11,.04);border-color:var(--gold);}
+.no.gr{background:rgba(16,185,129,.04);border-color:var(--green);}
+.no.bl{background:rgba(21,112,239,.07);border-color:#1570EF;}
+.no.cy{background:rgba(0,198,255,.05);border-color:var(--cyan);}
+.no .ni{font-size:13px;flex-shrink:0;}
+.no p{font-size:10.5px;color:var(--m2);line-height:1.55;}
+.no strong{color:var(--white);}
+.rr{display:grid;grid-template-columns:repeat(4,1fr) auto;gap:8px;align-items:center;background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:13px 16px;margin:11px 0;}
+.rr .rl{font-size:9px;color:var(--m1);margin-bottom:2px;}
+.rr .rp{font-size:17px;font-weight:800;}
+.rtot{background:var(--gold);border-radius:7px;padding:9px 14px;text-align:center;}
+.rtot .tl{font-size:7.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(0,0,0,.55);}
+.rtot .tp{font-size:20px;font-weight:900;color:#000;}
+table.at{width:100%;border-collapse:collapse;}
+table.at th{background:rgba(255,255,255,.03);padding:6px 11px;text-align:left;font-size:8px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--bd);}
+table.at td{padding:7px 11px;font-size:10px;border-bottom:1px solid var(--bd);vertical-align:top;color:var(--m2);}
+table.at td:first-child{font-weight:600;color:var(--white);}
+.td{display:inline-block;background:rgba(245,158,11,.1);color:var(--gold);padding:1px 5px;border-radius:3px;font-size:8px;font-weight:600;margin-left:4px;}
+.nt{display:inline-block;background:rgba(16,185,129,.1);color:var(--green);padding:1px 5px;border-radius:3px;font-size:8px;font-weight:600;margin-left:4px;}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0;}
+.swc{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:11px 13px;}
+.swh{font-size:8px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:7px;padding-bottom:6px;border-bottom:1px solid var(--bd);}
+.swc ul{list-style:none;display:flex;flex-direction:column;gap:4px;}
+.swc ul li{font-size:10px;color:var(--m2);display:flex;align-items:flex-start;gap:4px;line-height:1.35;}
+.swc ul li::before{content:"·";color:var(--gold);font-weight:700;flex-shrink:0;}
+.swc .hl{color:var(--gold);font-weight:600;}
+.met{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:9px 0;}
+.mc{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:9px;text-align:center;}
+.mc .mi{font-size:16px;margin-bottom:3px;display:block;}
+.mc h4{font-size:10.5px;font-weight:700;margin-bottom:2px;}
+.mc p{font-size:9px;color:var(--m1);}
+.ctaf{background:var(--bg2);border:1px solid var(--bd2);border-radius:10px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:22px;margin:8px 0 0;}
+.ctaf h2{font-size:20px;font-weight:900;line-height:1.15;}
+.ctaf h2 span{color:var(--gold);display:block;}
+.ctaf p{font-size:9.5px;color:var(--m1);margin-top:4px;}
+.ctacts{display:flex;flex-direction:column;gap:6px;}
+.cc{display:flex;align-items:center;gap:8px;}
+.cci{width:26px;height:26px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.cc span{font-size:12.5px;font-weight:600;}
+.auto-card{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:13px 16px;margin-bottom:8px;display:flex;gap:14px;align-items:flex-start;}
+.auto-num{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;flex-shrink:0;background:rgba(0,198,255,.1);border:1px solid rgba(0,198,255,.22);color:var(--cyan);}
+.auto-card h4{font-size:12px;font-weight:700;margin-bottom:3px;}
+.auto-card p{font-size:10.5px;color:var(--m2);line-height:1.5;}
+.auto-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+.auto-tag{font-size:8.5px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:2px 8px;color:var(--m2);}
+.pay-mod{background:var(--bg2);border:1px solid var(--bd2);border-radius:10px;padding:11px 18px;margin-bottom:7px;}
+.pay-mod-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;padding-bottom:7px;border-bottom:1px solid var(--bd);gap:16px;}
+.pay-mod-h h3{font-size:12px;font-weight:700;}
+.pay-mod-h .total{font-size:19px;font-weight:900;color:var(--gold);}
+.pay-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.pay-half{background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:8px;padding:8px 14px;}
+.pay-half .lbl{font-size:8px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--m1);margin-bottom:3px;}
+.pay-half .amt{font-size:18px;font-weight:900;color:var(--green);}
+.pay-half .cond{font-size:9px;color:var(--m1);margin-top:2px;line-height:1.4;}
+.ex{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:8px;align-items:center;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.22);border-radius:9px;padding:10px 16px;margin:2px 0 7px;}
+.ex .rl{font-size:8.5px;color:var(--m1);margin-bottom:1px;}
+.ex .rp{font-size:14px;font-weight:800;}
+.ex .tot{text-align:right;}
+.ex .tot .tl{font-size:7.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);}
+.ex .tot .tp{font-size:22px;font-weight:900;color:var(--gold);}
+</style>
+</head>
+<body>
+
+<!-- HOJA 1 · PORTADA -->
+<div class="page" style="background:linear-gradient(160deg,#061220 0%,#0D2242 50%,#061220 100%);">
+  <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#00C6FF,#1570EF,#F59E0B);"></div>
+  <div class="ph" style="border-bottom-color:rgba(255,255,255,.05);">
+    <svg class="logo-svg" viewBox="0 0 140 38" fill="none"><defs><linearGradient id="g0" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C6FF"/><stop offset="100%" stop-color="#1570EF"/></linearGradient></defs><polygon points="12,30 20,8 28,30" fill="none" stroke="url(#g0)" stroke-width="2.5"/><line x1="15" y1="22" x2="25" y2="22" stroke="url(#g0)" stroke-width="2"/><text x="36" y="26" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="url(#g0)">AI</text><text x="36" y="35" font-family="Inter,sans-serif" font-size="7" letter-spacing="2.5" fill="white" opacity="0.5">ADSYNC AGENCY</text></svg>
+    <span class="ph-badge">Propuesta de Servicios · 2026</span>
+  </div>
+  <div class="pb" style="justify-content:center;position:relative;">
+    <div style="position:absolute;top:-60px;right:-60px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(0,198,255,.06) 0%,transparent 70%);pointer-events:none;"></div>
+    <div style="position:absolute;bottom:-40px;left:-40px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(245,158,11,.05) 0%,transparent 70%);pointer-events:none;"></div>
+    <p class="ey" style="margin-bottom:14px;">Website Profesional · Automatizaciones · Digital Growth Plan</p>
+    <h1 style="font-size:52px;font-weight:900;line-height:0.95;margin-bottom:2px;">Servicios</h1>
+    <h1 style="font-size:52px;font-weight:900;color:var(--gold);line-height:0.95;margin-bottom:22px;">&amp; Precios</h1>
+    <p style="font-size:13px;color:var(--m2);max-width:540px;line-height:1.7;margin-bottom:30px;">Un website que vende por ti, automatizaciones que avisan cada lead al instante y un plan de crecimiento mensual que pone tu negocio primero en Google, en Facebook e Instagram, y en ChatGPT.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-bottom:36px;">
+      <span style="padding:5px 14px;border:1px solid var(--bd2);border-radius:100px;font-size:11px;color:var(--m2);">Módulo 1 · Website</span>
+      <span style="padding:5px 14px;border:1px solid var(--bd2);border-radius:100px;font-size:11px;color:var(--m2);">Módulo 2 · Automatizaciones</span>
+      <span style="padding:5px 14px;border:1px solid var(--bd2);border-radius:100px;font-size:11px;color:var(--m2);">Módulo 3 · Digital Growth Plan</span>
+      <span style="padding:5px 14px;border:1px solid var(--bd2);border-radius:100px;font-size:11px;color:var(--m2);">Meta Ads · SEO · AEO</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:620px;">
+      <div style="background:rgba(255,255,255,.03);border:1px solid var(--bd2);border-radius:10px;padding:14px 16px;">
+        <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Módulo 1</div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Website Profesional</div>
+        <div style="font-size:20px;font-weight:900;color:var(--green);">desde $2,000</div>
+        <div style="font-size:9px;color:var(--m1);">one-time</div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);border:1px solid var(--bd2);border-radius:10px;padding:14px 16px;">
+        <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:6px;">Módulo 2</div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Automatizaciones</div>
+        <div style="font-size:20px;font-weight:900;color:var(--green);">$2,000</div>
+        <div style="font-size:9px;color:var(--m1);">setup + $500/mes</div>
+      </div>
+      <div style="background:rgba(255,255,255,.03);border:1px solid var(--bd2);border-radius:10px;padding:14px 16px;">
+        <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:6px;">Módulo 3</div>
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px;">Digital Growth Plan</div>
+        <div style="font-size:20px;font-weight:900;color:var(--green);">hasta $2,400</div>
+        <div style="font-size:9px;color:var(--m1);">/mes · pagas solo lo que activas</div>
+      </div>
+    </div>
+  </div>
+  <div class="pf">
+    <span>AdSync AI Agency · adsynciaagency@gmail.com · (209) 850-5872</span>
+    <span>Valle Central · Bay Area · Sacramento · 2026</span>
+  </div>
+</div>
+
+
+<!-- HOJA 2 · MÓDULO 1 WEBSITE -->
+<div class="page">
+  <div class="ph">
+    <svg class="logo-svg" viewBox="0 0 140 38" fill="none"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C6FF"/><stop offset="100%" stop-color="#1570EF"/></linearGradient></defs><polygon points="12,30 20,8 28,30" fill="none" stroke="url(#g1)" stroke-width="2.5"/><line x1="15" y1="22" x2="25" y2="22" stroke="url(#g1)" stroke-width="2"/><text x="36" y="26" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="url(#g1)">AI</text><text x="36" y="35" font-family="Inter,sans-serif" font-size="7" letter-spacing="2.5" fill="white" opacity="0.5">ADSYNC AGENCY</text></svg>
+    <span class="ph-badge">Módulo 1 · Website</span>
+  </div>
+  <div class="pb">
+    <div class="mb gold">Módulo 1</div>
+    <h2 class="st">Website Profesional</h2>
+    <div class="phb">
+      <div><div class="tg tg-s">One-time Setup</div><h3>Un website que trabaja como tu mejor vendedor</h3><p class="sub">Catálogo de servicios · Galería de proyectos reales · Cotización inteligente · Agente de IA 24/7 · SEO local</p></div>
+      <div class="plg">desde $2,000<small>one-time · ver opciones</small></div>
+    </div>
+    <p style="font-size:11px;color:var(--m2);line-height:1.65;margin-bottom:8px;">El website se convierte en la herramienta de ventas más potente del negocio. El cliente ve qué haces, mira tus trabajos terminados, confirma que cubres su zona y pide cotización desde el teléfono — antes de llamar. Llega listo para cerrar.</p>
+    <p class="ey">Incluido en todas las opciones · Stack 2026</p>
+    <div class="g2">
+      <div class="fc"><h4>🧰 Catálogo de servicios</h4><p>Una sección visual para cada servicio que ofreces, con fotos e información clara. El cliente entiende qué haces y cómo pedirlo sin tener que preguntar.</p></div>
+      <div class="fc"><h4>🎬 Galería de proyectos reales</h4><p>Tus mejores trabajos terminados, organizados por tipo de proyecto. La prueba de calidad visible desde el primer segundo en el teléfono.</p></div>
+      <div class="fc"><h4>📋 Formulario de cotización inteligente</h4><p>Paso a paso: tipo de servicio, tamaño del proyecto, zona y fecha. El prospecto llega con toda la información — tú solo das el precio y cierras.</p></div>
+      <div class="fc"><h4>⭐ Reviews de Google en tiempo real</h4><p>Reseñas reales integradas al sitio. Los visitantes ven tu reputación sin salir de la página. Botones directos a Google Maps, Yelp y Apple Maps.</p></div>
+      <div class="fc"><h4>🗺️ Mapa de áreas de servicio</h4><p>Mapa visual con las ciudades que cubres. El cliente confirma si estás en su zona antes de llamar — menos llamadas perdidas, más trabajos reales.</p></div>
+      <div class="fc"><h4>🤖 Agente de IA · Contestación 24/7</h4><p>Asistente entrenado en tus servicios y precios. Responde preguntas de clientes de día o de noche y guarda nombre y teléfono de cada lead automáticamente.</p></div>
+    </div>
+    <div class="g3">
+      <div class="ci">Banner hero animado 2026</div>
+      <div class="ci">Video hero filmado en tu negocio</div>
+      <div class="ci">SEO local en tu ciudad</div>
+      <div class="ci">AEO · ChatGPT, Siri, Google AI</div>
+      <div class="ci">Mobile-first · carga ultrarrápida</div>
+      <div class="ci">Contadores animados · trust bar</div>
+      <div class="ci">Privacy Policy + Terms (CA)</div>
+      <div class="ci">Hosting incluido primer año</div>
+      <div class="ci">Google Search Console conectado</div>
+      <div class="ci">/connect page · Google · Yelp · Maps</div>
+      <div class="ci">Preguntas frecuentes de tus servicios</div>
+      <div class="ci">Botón flotante de llamada directa</div>
+    </div>
+  </div>
+  <div class="pf"><span>Propuesta de Servicios 2026</span><span>AdSync AI Agency · Pág. 1 · Módulo 1</span><span>adsynciaagency@gmail.com</span></div>
+</div>
+
+
+<!-- HOJA 3 · MÓDULO 1 OPCIONES A y B -->
+<div class="page">
+  <div class="ph">
+    <svg class="logo-svg" viewBox="0 0 140 38" fill="none"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C6FF"/><stop offset="100%" stop-color="#1570EF"/></linearGradient></defs><polygon points="12,30 20,8 28,30" fill="none" stroke="url(#g2)" stroke-width="2.5"/><line x1="15" y1="22" x2="25" y2="22" stroke="url(#g2)" stroke-width="2"/><text x="36" y="26" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="url(#g2)">AI</text><text x="36" y="35" font-family="Inter,sans-serif" font-size="7" letter-spacing="2.5" fill="white" opacity="0.5">ADSYNC AGENCY</text></svg>
+    <span class="ph-badge">Módulo 1 · Opciones</span>
+  </div>
+  <div class="pb" style="padding-top:24px;">
+    <p class="ey" style="font-size:9px;margin-bottom:14px;">Elige tu nivel · Opción A u Opción B — ambas incluyen todo lo de la página anterior</p>
+    <div class="g2" style="margin-top:0;">
+      <div class="opt">
+        <div class="opt-lbl">Opción A · Website Estándar</div>
+        <h3>Website + Catálogo de Servicios + Galería de Proyectos</h3>
+        <p>Catálogo visual de todos tus servicios con fotos de calidad e información clara por sección, más galería de proyectos terminados. El cliente ve qué haces y cómo pedirlo desde el teléfono. Entrega estimada: 3–4 semanas.</p>
+        <div class="op">$2,000</div><span class="ops">one-time · 50% al firmar / 50% al entregar</span>
+        <ul>
+          <li>Todo el stack 2026 (página anterior)</li>
+          <li>Agente de IA · contestación 24/7 + captura de leads</li>
+          <li>Banner hero animado · escena visual cinematográfica</li>
+          <li>Catálogo con fotos por cada servicio</li>
+          <li>Galería de proyectos por tipo de trabajo</li>
+          <li>Formulario de cotización integrado</li>
+          <li>Áreas de servicio · mapa de cobertura</li>
+          <li>Reviews Google · trust bar · contadores animados</li>
+          <li>/connect page · Google · Yelp · WhatsApp · Maps</li>
+          <li>SEO local + AEO · mobile-first</li>
+          <li>Hosting incluido primer año · políticas CA</li>
+        </ul>
+      </div>
+      <div class="opt" style="border-color:rgba(0,198,255,.3);background:rgba(0,198,255,.03);">
+        <div class="opt-lbl" style="color:var(--cyan);">Opción B · Website Completo + Conexiones</div>
+        <h3>Todo A + Video por Servicio · Reservas · Depósitos Online · Portal de Clientes · SMS</h3>
+        <p>Todo lo de la Opción A más video propio en cada servicio, ficha individual por servicio, reservas y pago de depósito desde el sitio, portal de login para clientes y equipo, y conexiones listas para automatizar. Entrega: 4–6 semanas.</p>
+        <div class="op" style="color:var(--cyan);">$3,000</div><span class="ops">one-time · 50% al firmar / 50% al entregar</span>
+        <ul>
+          <li>Todo lo incluido en Opción A</li>
+          <li>Video propio por cada servicio principal</li>
+          <li>Ficha individual por servicio con fotos y descripción</li>
+          <li>Calculadora de estimados + reservas online</li>
+          <li>Pago de depósito integrado (Square / Stripe)</li>
+          <li>Portal de login para clientes y equipo (seguimiento de trabajos)</li>
+          <li>Botones de SMS directo integrados</li>
+          <li>Horarios de atención y disponibilidad personalizados</li>
+          <li>Conexiones listas para CRM y automatizaciones futuras</li>
+        </ul>
+      </div>
+    </div>
+    <div class="no go" style="margin-top:16px;">
+      <span class="ni">📸</span>
+      <p><strong>Materiales visuales requeridos:</strong> Para cualquiera de las dos opciones se necesitan fotos de los trabajos, del equipo y del negocio. Para la Opción B también se requiere disponibilidad para filmar cada servicio. Entre más rápido se entregan los materiales, más rápido se publica el sitio.</p>
+    </div>
+    <div class="no cy" style="margin-top:8px;">
+      <span class="ni">⚡</span>
+      <p><strong>Opción B = ventaja competitiva real.</strong> Video por servicio, agente de IA propio, reservas con depósito y portal de clientes. Eso posiciona al negocio como el más profesional — y el más tecnológico — de su mercado.</p>
+    </div>
+  </div>
+  <div class="pf"><span>Propuesta de Servicios 2026</span><span>AdSync AI Agency · Pág. 2 · Módulo 1 Opciones</span><span>adsynciaagency@gmail.com</span></div>
+</div>
+
+
+<!-- HOJA 4 · MÓDULO 2 AUTOMATIZACIONES -->
+<div class="page">
+  <div class="ph">
+    <svg class="logo-svg" viewBox="0 0 140 38" fill="none"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C6FF"/><stop offset="100%" stop-color="#1570EF"/></linearGradient></defs><polygon points="12,30 20,8 28,30" fill="none" stroke="url(#g3)" stroke-width="2.5"/><line x1="15" y1="22" x2="25" y2="22" stroke="url(#g3)" stroke-width="2"/><text x="36" y="26" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="url(#g3)">AI</text><text x="36" y="35" font-family="Inter,sans-serif" font-size="7" letter-spacing="2.5" fill="white" opacity="0.5">ADSYNC AGENCY</text></svg>
+    <span class="ph-badge">Módulo 2 · Automatizaciones</span>
+  </div>
+  <div class="pb">
+    <div class="mb c">Módulo 2</div>
+    <h2 class="st">Automatizaciones &amp; Sistema de Avisos</h2>
+    <div class="phb">
+      <div><div class="tg tg-c">Setup + Mensualidad</div><h3>4 Automatizaciones Base · Avisos de Leads · Recibos · Resumen al Dueño · Avisos al Equipo</h3><p class="sub">Sistema ya probado y funcionando con otros clientes · Se instala en días, no en semanas</p></div>
+      <div style="text-align:right;flex-shrink:0;">
+        <div style="font-size:22px;font-weight:900;color:var(--cyan);line-height:1.1;">$2,000</div>
+        <div style="font-size:9px;color:var(--m1);">setup one-time</div>
+        <div style="font-size:16px;font-weight:800;color:var(--green);margin-top:4px;">+ $500<span style="font-size:9px;font-weight:400;color:var(--m1);">/mes</span></div>
+      </div>
+    </div>
+    <p style="font-size:11px;color:var(--m2);line-height:1.65;margin-bottom:10px;">Este sistema ya está construido y funcionando con otros clientes. Lo instalamos para tu negocio en cuestión de días. Conecta el website con mensajes de texto automáticos para el dueño y el equipo, y con un sistema de recibos digitales. Queda la base lista para agregar más automatizaciones sin empezar de cero.</p>
+    <p class="ey c">4 Automatizaciones · Lo que el sistema hace por ti</p>
+    <div class="auto-card">
+      <div class="auto-num">01</div>
+      <div>
+        <h4>Nuevo lead → mensaje de texto instantáneo al dueño</h4>
+        <p>Cuando alguien pide cotización en el website, el dueño recibe un SMS al momento con todos los datos: nombre, teléfono, qué servicio pidió y en qué zona. Sin revisar emails. Ningún lead se queda sin respuesta.</p>
+        <div class="auto-tags"><span class="auto-tag">SMS automático</span><span class="auto-tag">Formulario web</span><span class="auto-tag">Tiempo real</span><span class="auto-tag">Varios números si se necesita</span></div>
+      </div>
+    </div>
+    <div class="auto-card">
+      <div class="auto-num">02</div>
+      <div>
+        <h4>Recibos y cotizaciones digitales — Formato Cliente y Formato Contractor</h4>
+        <p>Recibos automáticos en dos versiones: cliente final y contractor/comercial. Salen con el logo del negocio, el servicio, la cantidad y el precio. Se mandan por SMS o email en segundos — se acabaron los papeles perdidos.</p>
+        <div class="auto-tags"><span class="auto-tag">Recibo cliente</span><span class="auto-tag">Recibo contractor</span><span class="auto-tag">Logo del negocio</span><span class="auto-tag">SMS o email</span></div>
+      </div>
+    </div>
+    <div class="auto-card">
+      <div class="auto-num">03</div>
+      <div>
+        <h4>Resumen diario para el dueño</h4>
+        <p>Cada día el dueño recibe un resumen: leads nuevos, trabajos solicitados y actividad del negocio. Sabes qué está pasando en tiempo real — sin preguntar ni revisar nada a mano.</p>
+        <div class="auto-tags"><span class="auto-tag">Resumen diario</span><span class="auto-tag">Leads nuevos</span><span class="auto-tag">Trabajos del día</span><span class="auto-tag">SMS o WhatsApp</span></div>
+      </div>
+    </div>
+    <div class="auto-card">
+      <div class="auto-num">04</div>
+      <div>
+        <h4>Avisos automáticos al equipo — asignaciones del día</h4>
+        <p>Cada trabajador recibe por SMS su asignación del día, la dirección del trabajo y la confirmación cuando se termina. El dueño ya no tiene que llamar uno por uno — el sistema avisa en el momento correcto.</p>
+        <div class="auto-tags"><span class="auto-tag">Asignación de trabajos</span><span class="auto-tag">Confirmación de entrega</span><span class="auto-tag">SMS automático</span><span class="auto-tag">Sin llamadas manuales</span></div>
+      </div>
+    </div>
+    <div class="no cy" style="margin-top:4px;">
+      <span class="ni">🔧</span>
+      <p><strong>Base para crecer.</strong> Cuando el negocio quiera más — seguimiento automático de cotizaciones, recordatorios de cobro, pedir reviews después de cada trabajo — la base ya está lista. Se agregan flujos sin empezar de cero.</p>
+    </div>
+  </div>
+  <div class="pf"><span>Propuesta de Servicios 2026</span><span>AdSync AI Agency · Pág. 3 · Módulo 2 Automatizaciones</span><span>adsynciaagency@gmail.com</span></div>
+</div>
+
+
+<!-- HOJA 5 · MÓDULO 3 SOCIAL + VIDEOS -->
+<div class="page">
+  <div class="ph">
+    <svg class="logo-svg" viewBox="0 0 140 38" fill="none"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C6FF"/><stop offset="100%" stop-color="#1570EF"/></linearGradient></defs><polygon points="12,30 20,8 28,30" fill="none" stroke="url(#g4)" stroke-width="2.5"/><line x1="15" y1="22" x2="25" y2="22" stroke="url(#g4)" stroke-width="2"/><text x="36" y="26" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="url(#g4)">AI</text><text x="36" y="35" font-family="Inter,sans-serif" font-size="7" letter-spacing="2.5" fill="white" opacity="0.5">ADSYNC AGENCY</text></svg>
+    <span class="ph-badge">Módulo 3 · Digital Growth Plan</span>
+  </div>
+  <div class="pb">
+    <div class="mb g">Módulo 3</div>
+    <h2 class="st">Digital Growth Plan</h2>
+    <div class="phb">
+      <div><div class="tg tg-m">Servicio Mensual Recurrente</div><h3>Contenido · Publicidad · Redes · SEO</h3><p class="sub">Social Media · 12 Videos en campo · Meta Ads · FB + IG + TikTok + Google Business · SEO + AEO</p></div>
+      <div class="plg">hasta $2,400<small>/mes · pagas solo lo que activas</small></div>
+    </div>
+    <p class="ey">01 · Setup inicial · Redes Sociales (FB + IG + TikTok + Google Business)</p>
+    <div class="sb" style="border-color:rgba(16,185,129,.22);">
+      <div class="sb-row">
+        <div><div class="tg tg-s">Setup · Incluido en el primer mes</div><h3>Creación y configuración de las 4 plataformas del negocio</h3><p class="desc">Facebook Business, Instagram Business, TikTok Business y Google Business con el logo y el branding del negocio. Si ya existen, las optimizamos. Listas para publicar y correr anuncios desde el día 1.</p></div>
+        <div class="sbp">
+          <span style="font-size:11px;text-decoration:line-through;color:rgba(255,255,255,.28);font-weight:600;display:block;margin-bottom:2px;">$300</span>
+          <span style="font-size:20px;font-weight:900;color:var(--green);display:block;line-height:1;">$0</span>
+          <small style="color:var(--green);font-size:8px;font-weight:700;letter-spacing:.5px;">incluido</small>
+        </div>
+      </div>
+      <div class="cks"><span>Facebook Business Page</span><span>Instagram Business</span><span>TikTok Business</span><span>Google Business Profile</span><span>Meta Business Manager</span></div>
+      <div style="margin-top:9px;padding:7px 12px;background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.16);border-radius:6px;display:flex;align-items:center;gap:10px;">
+        <span style="font-size:15px;flex-shrink:0;">🎁</span>
+        <div style="flex:1;">
+          <div style="font-size:8.5px;font-weight:700;color:var(--green);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;">Valor de $300 incluido sin costo adicional</div>
+          <div style="font-size:9px;color:var(--m1);line-height:1.5;">El setup de las 4 plataformas tiene un valor de $300. Al contratar el Digital Growth Plan, este costo queda cubierto dentro del primer mes.</div>
+        </div>
+        <div style="flex-shrink:0;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.25);border-radius:6px;padding:6px 12px;text-align:center;">
+          <div style="font-size:8px;color:rgba(255,255,255,.4);text-decoration:line-through;margin-bottom:1px;">$300</div>
+          <div style="font-size:13px;font-weight:900;color:var(--green);">INCLUIDO</div>
+        </div>
+      </div>
+    </div>
+    <p class="ey">02 · Mensual · Social Media Management</p>
+    <div class="sb">
+      <div class="sb-row"><div><div class="tg tg-m">Mensual</div><h3>Gestión mensual de las 4 cuentas — siempre activas</h3><p class="desc">Contenido publicado de forma constante en Facebook, Instagram, TikTok y Google Business. El dueño no tiene que acordarse de nada — el negocio siempre activo en redes.</p></div><div class="sbp"><span class="p">$200</span><small>/mes</small></div></div>
+      <div class="cks"><span>3–4 publicaciones/semana</span><span>Calendario editorial</span><span>Stories semanales</span><span>Respuesta a comentarios y DMs</span><span>Estrategia de hashtags</span><span>Reporte mensual</span></div>
+    </div>
+    <p class="ey">03 · Mensual · 12 Videos / Mes — Filmados en Campo</p>
+    <div class="sb">
+      <div class="sb-row"><div><div class="tg tg-m">Mensual</div><h3>12 videos por mes — tu trabajo real, filmado donde pasa</h3><p class="desc">Vamos a filmar el trabajo real del negocio: el equipo en acción, los proyectos terminados, el antes y después. Editamos con tu branding y publicamos en todas las plataformas. Es el contenido que más confianza genera.</p></div><div class="sbp"><span class="p">$1,200</span><small>/mes</small></div></div>
+      <div class="cks"><span>12 videos filmados en campo</span><span>Equipo trabajando en acción</span><span>Antes y después</span><span>Proyectos terminados</span><span>Edición con branding</span><span>Publicación en 4 plataformas</span><span>Formato optimizado por plataforma</span><span>Videos ganadores para Meta Ads</span></div>
+    </div>
+  </div>
+  <div class="pf"><span>Propuesta de Servicios 2026</span><span>AdSync AI Agency · Pág. 4 · Módulo 3</span><span>adsynciaagency@gmail.com</span></div>
+</div>
+
+
+<!-- HOJA 6 · MÓDULO 3 ADS + SEO + TOTAL -->
+<div class="page">
+  <div class="ph">
+    <svg class="logo-svg" viewBox="0 0 140 38" fill="none"><defs><linearGradient id="g5" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C6FF"/><stop offset="100%" stop-color="#1570EF"/></linearGradient></defs><polygon points="12,30 20,8 28,30" fill="none" stroke="url(#g5)" stroke-width="2.5"/><line x1="15" y1="22" x2="25" y2="22" stroke="url(#g5)" stroke-width="2"/><text x="36" y="26" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="url(#g5)">AI</text><text x="36" y="35" font-family="Inter,sans-serif" font-size="7" letter-spacing="2.5" fill="white" opacity="0.5">ADSYNC AGENCY</text></svg>
+    <span class="ph-badge">Módulo 3 · Cont.</span>
+  </div>
+  <div class="pb">
+    <div class="mb g">Módulo 3 · Cont.</div>
+    <h2 class="st">Digital Growth Plan — Publicidad &amp; Visibilidad</h2>
+    <p class="ey" style="margin-top:10px;">04 · Mensual · Meta Ads Management — Facebook + Instagram</p>
+    <div class="sb">
+      <div class="sb-row"><div><div class="tg tg-m">Mensual</div><h3>Publicidad pagada en Facebook e Instagram — gestión completa</h3><p class="desc">Manejamos las campañas de principio a fin: estrategia, creativos, pruebas A/B, segmentación por zona, monitoreo semanal y optimización. Si un anuncio trae llamadas, le ponemos más presupuesto; si no, se cambia.</p></div><div class="sbp"><span class="p">$700</span><small>/mes · gestión del servicio</small></div></div>
+      <div class="cks"><span>Estrategia por servicios más rentables</span><span>Anuncios con videos reales</span><span>Pruebas A/B</span><span>Segmentación por tu área de servicio</span><span>Fase 1: reconocimiento de marca</span><span>Fase 2: llamadas y cotizaciones</span><span>Pixel de conversión instalado</span><span>Monitoreo semanal</span><span>Reporte de resultados</span></div>
+      <div class="no go" style="margin-top:8px;">
+        <span class="ni">ℹ️</span>
+        <p><strong>El presupuesto de anuncios va aparte:</strong> Los $700/mes cubren solo la gestión (estrategia, creativos, pruebas y monitoreo). El dinero de los anuncios lo cobra Meta directamente a la tarjeta del negocio. Recomendado para empezar: <strong>$500–$1,000/mes</strong> de presupuesto en anuncios.</p>
+      </div>
+    </div>
+    <p class="ey">05 · Mensual · SEO + AEO + Google Business Management</p>
+    <div class="sb">
+      <div class="sb-row"><div><div class="tg tg-m">Mensual</div><h3>Google, Apple Maps y Yelp — activos y optimizados cada mes</h3><p class="desc">Publicamos contenido, respondemos reviews y subimos fotos nuevas para que cuando alguien busque tu servicio en tu ciudad, tu negocio aparezca primero. Incluye AEO para aparecer en las respuestas de Google AI, ChatGPT y Siri.</p></div><div class="sbp"><span class="p">$300</span><small>/mes</small></div></div>
+      <div class="cks"><span>4 publicaciones/mes en Google Business</span><span>Fotos nuevas cada mes</span><span>Reviews respondidas en 48 hrs</span><span>Apple Maps actualizado</span><span>Yelp Business activo</span><span>Palabras clave locales</span><span>AEO · Schema markup</span><span>ChatGPT, Siri, Google AI</span><span>Reporte mensual de visibilidad</span></div>
+    </div>
+    <div class="rr">
+      <div><div class="rl">Social Media</div><div class="rp">$200</div></div>
+      <div><div class="rl">12 Videos en campo</div><div class="rp">$1,200</div></div>
+      <div><div class="rl">Meta Ads · Gestión</div><div class="rp">$700</div></div>
+      <div><div class="rl">SEO + AEO + GBP</div><div class="rp">$300</div></div>
+      <div class="rtot"><div class="tl">Máximo / Mes</div><div class="tp">$2,400</div></div>
+    </div>
+    <p style="font-size:9px;color:var(--m1);text-align:right;margin-top:-4px;">Setup de redes incluido en el mes 1 · Cada mes eliges qué servicios activar — pagas solo los que usas · Hasta $2,400/mes</p>
+    <div class="no gr" style="margin-top:8px;">
+      <span class="ni">✅</span>
+      <p><strong>Sin re-firmar cada mes.</strong> El servicio corre de forma continua después de firmar el contrato. Para pausar o cancelar: 30 días de aviso, sin penalizaciones.</p>
+    </div>
+    <div class="no go" style="margin-top:0;">
+      <span class="ni">🔧</span>
+      <p><strong>Cada mes eliges qué servicios activar.</strong> ¿Más videos este mes? ¿Subir anuncios? ¿Sumar SEO? Solo avisas y se ajusta para el siguiente mes — sin papeleo extra.</p>
+    </div>
+  </div>
+  <div class="pf"><span>Propuesta de Servicios 2026</span><span>AdSync AI Agency · Pág. 5 · Módulo 3 Cont.</span><span>adsynciaagency@gmail.com</span></div>
+</div>
+
+
+<!-- HOJA 7 · ACCESOS -->
+<div class="page">
+  <div class="ph">
+    <svg class="logo-svg" viewBox="0 0 140 38" fill="none"><defs><linearGradient id="g6" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C6FF"/><stop offset="100%" stop-color="#1570EF"/></linearGradient></defs><polygon points="12,30 20,8 28,30" fill="none" stroke="url(#g6)" stroke-width="2.5"/><line x1="15" y1="22" x2="25" y2="22" stroke="url(#g6)" stroke-width="2"/><text x="36" y="26" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="url(#g6)">AI</text><text x="36" y="35" font-family="Inter,sans-serif" font-size="7" letter-spacing="2.5" fill="white" opacity="0.5">ADSYNC AGENCY</text></svg>
+    <span class="ph-badge">Accesos &amp; Permisos</span>
+  </div>
+  <div class="pb">
+    <p class="ey">Para iniciar el trabajo</p>
+    <h2 class="st">Accesos que necesitamos.</h2>
+    <p style="font-size:11px;color:var(--m2);line-height:1.65;margin:7px 0 8px;">Todo se coordina en una reunión de onboarding de 30–45 minutos. Reunimos todos los accesos de una vez para arrancar sin pausas.</p>
+    <div class="no gr" style="margin-bottom:6px;">
+      <span class="ni">🔒</span>
+      <p><strong>Nunca pedimos contraseñas.</strong> Todos los accesos se dan por invitación (rol de administrador o manager). Tú mantienes el control total de tus cuentas y puedes quitar el acceso cuando quieras.</p>
+    </div>
+    <div class="no go" style="margin-bottom:6px;">
+      <span class="ni">⚠️</span>
+      <p><strong>Un contacto principal:</strong> Se designa una persona del negocio para coordinar. Los accesos se entregan en la Semana 1 — si un acceso queda pendiente, ese módulo no puede avanzar.</p>
+    </div>
+    <div style="font-size:8.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);margin:7px 0 4px;">Módulo 1 · Website</div>
+    <table class="at">
+      <tr><th>Acceso</th><th>Para qué lo necesitamos</th><th>Cómo lo entregas</th></tr>
+      <tr><td>Dominio del sitio <span class="td">Tú lo das</span></td><td>Apuntar el dominio al nuevo sitio. Si no tienes dominio, AdSync lo consigue.</td><td>Invitación en GoDaddy o tu registrador</td></tr>
+      <tr><td>Logo + colores <span class="td">Tú lo das</span></td><td>Branding del sitio. Usamos tu logo en archivo original — sin recrearlo ni modificarlo.</td><td>Archivo original (PNG, SVG o AI)</td></tr>
+      <tr><td>Fotos de trabajos <span class="td">Tú lo das</span></td><td>Galería de proyectos y catálogo de servicios</td><td>WhatsApp o Google Drive</td></tr>
+      <tr><td>Dirección y horarios <span class="td">Tú lo das</span></td><td>SEO local y sección de contacto</td><td>Dirección exacta + horarios</td></tr>
+      <tr><td>Sistema de pagos <span class="td">Solo Opción B</span></td><td>Depósitos y recibos desde el website</td><td>Invitar a Tony como usuario (Square / Stripe)</td></tr>
+      <tr><td>Google Search Console <span class="td">Tú lo das</span></td><td>Indexar el sitio en Google desde el día 1</td><td>Invitar a Tony como propietario</td></tr>
+    </table>
+    <div style="font-size:8.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--cyan);margin:8px 0 4px;">Módulo 2 · Automatizaciones</div>
+    <table class="at">
+      <tr><th>Acceso</th><th>Para qué lo necesitamos</th><th>Cómo lo entregas</th></tr>
+      <tr><td>Número para SMS <span class="td">Tú lo das</span></td><td>Registrar el número desde donde salen y llegan los mensajes automáticos</td><td>Número del negocio o del dueño</td></tr>
+      <tr><td>Números del equipo <span class="td">Tú lo das</span></td><td>Enviar asignaciones automáticas a cada trabajador</td><td>Lista de nombres + números</td></tr>
+      <tr><td>Recibo actual <span class="td">Tú lo das</span></td><td>Replicar tu formato de recibo en versión digital</td><td>Foto o PDF de un recibo actual</td></tr>
+    </table>
+    <div style="font-size:8.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--green);margin:8px 0 4px;">Módulo 3 · Digital Growth Plan</div>
+    <table class="at">
+      <tr><th>Acceso</th><th>Para qué lo necesitamos</th><th>Cómo lo entregas</th></tr>
+      <tr><td>Correo del negocio <span class="td">Tú lo das</span></td><td>Agregar a Tony como admin del Meta Business Manager</td><td>Invitación desde Meta Business</td></tr>
+      <tr><td>Tarjeta del negocio <span class="td">Tú la registras</span></td><td>Meta cobra los anuncios directo al negocio — Tony maneja las campañas, nunca la tarjeta</td><td>La registras tú en Meta</td></tr>
+      <tr><td>Google Business Profile <span class="td">Tú lo das</span></td><td>Publicar contenido, responder reviews y subir en el ranking local</td><td>Invitar a Tony como manager</td></tr>
+      <tr><td>FB + IG + TikTok <span class="nt">Nosotros las creamos</span></td><td>Si no existen, las creamos. Si ya existen, acceso por invitación.</td><td>Invitación como admin</td></tr>
+    </table>
+  </div>
+  <div class="pf"><span>Propuesta de Servicios 2026</span><span>AdSync AI Agency · Pág. 6 · Accesos</span><span>adsynciaagency@gmail.com</span></div>
+</div>
+
+
+<!-- HOJA 8 · GUÍA SEMANA A SEMANA -->
+<div class="page">
+  <div class="ph">
+    <svg class="logo-svg" viewBox="0 0 140 38" fill="none"><defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C6FF"/><stop offset="100%" stop-color="#1570EF"/></linearGradient></defs><polygon points="12,30 20,8 28,30" fill="none" stroke="url(#g7)" stroke-width="2.5"/><line x1="15" y1="22" x2="25" y2="22" stroke="url(#g7)" stroke-width="2"/><text x="36" y="26" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="url(#g7)">AI</text><text x="36" y="35" font-family="Inter,sans-serif" font-size="7" letter-spacing="2.5" fill="white" opacity="0.5">ADSYNC AGENCY</text></svg>
+    <span class="ph-badge">Guía Mes 1 · Semana a Semana</span>
+  </div>
+  <div class="pb">
+    <p class="ey">Guía de trabajo · Primer mes</p>
+    <h2 class="st">Lo que vamos a estar<br><span style="color:var(--gold);">trabajando semana a semana.</span></h2>
+    <p style="font-size:10.5px;color:var(--m2);line-height:1.65;margin:7px 0 6px;">Guía de referencia, no un calendario exacto. El avance depende de los accesos entregados en la Semana 1 y de la disponibilidad para filmar.</p>
+    <div class="no go" style="margin-bottom:10px;">
+      <span class="ni">🚀</span>
+      <p><strong>Todo arranca el día que se firma el contrato.</strong> El Digital Growth Plan empieza desde la Semana 1 — filmamos, publicamos y corremos anuncios de inmediato. El website y las automatizaciones se construyen en paralelo.</p>
+    </div>
+    <div class="sw">
+      <div class="swc">
+        <div class="swh" style="color:var(--gold);">Semana 1 · Arranque</div>
+        <ul>
+          <li>Firma de contrato</li>
+          <li>Reunión de onboarding (30–45 min)</li>
+          <li>Entrega de accesos y materiales</li>
+          <li>Setup FB + IG + TikTok + Google Business</li>
+          <li>Primera filmación en campo</li>
+          <li>Meta Ads: primeras campañas en tu zona</li>
+          <li>SEO: primeras publicaciones en Google</li>
+          <li>Inicio de construcción del website</li>
+          <li>Inicio de configuración de automatizaciones</li>
+          <li class="hl">→ Primer contenido en edición</li>
+        </ul>
+      </div>
+      <div class="swc">
+        <div class="swh" style="color:#4A9FFF;">Semana 2 · Producción</div>
+        <ul>
+          <li>Primeros videos publicados en 4 plataformas</li>
+          <li>Meta Ads activos en FB + IG</li>
+          <li>Website: primera revisión con el dueño</li>
+          <li>Automatizaciones: pruebas de SMS</li>
+          <li>Segunda filmación en campo</li>
+          <li>Catálogo de servicios tomando forma</li>
+          <li>Recibos digitales en configuración</li>
+        </ul>
+      </div>
+      <div class="swc">
+        <div class="swh" style="color:var(--green);">Semana 3 · Refinamiento</div>
+        <ul>
+          <li>Website: revisión final con el dueño</li>
+          <li>Optimización de campañas activas</li>
+          <li>Reviews respondidas: Google + Yelp</li>
+          <li>Automatizaciones: ajustes y pruebas</li>
+          <li>Tercera filmación del mes</li>
+          <li>Avisos al equipo probados</li>
+          <li class="hl">→ Aprobación final del website</li>
+        </ul>
+      </div>
+      <div class="swc">
+        <div class="swh" style="color:#B47FFF;">Semana 4 · Resultados</div>
+        <ul>
+          <li>Website publicado en tu dominio</li>
+          <li>Automatizaciones en vivo</li>
+          <li>SMS automáticos funcionando</li>
+          <li>Primeros resultados de Meta Ads</li>
+          <li>Publicación continua en 4 plataformas</li>
+          <li>Reporte del primer mes</li>
+          <li>Plan de contenido del mes 2</li>
+          <li class="hl">→ Pagos de entrega (50% restante)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="g2" style="margin-top:8px;">
+      <div style="background:var(--bg2);border:1px solid var(--bd);border-radius:7px;padding:11px 13px;">
+        <h4 style="font-size:8px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--gold);margin-bottom:4px;">Módulo 1 · Website</h4>
+        <p style="font-size:10px;color:var(--m1);line-height:1.45;">Se construye en paralelo desde la Semana 1. Entrega estimada Opción A: 3–4 semanas. Opción B: 4–6 semanas según disponibilidad de filmación.</p>
+      </div>
+      <div style="background:var(--bg2);border:1px solid var(--bd);border-radius:7px;padding:11px 13px;">
+        <h4 style="font-size:8px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--cyan);margin-bottom:4px;">Módulo 2 · Automatizaciones</h4>
+        <p style="font-size:10px;color:var(--m1);line-height:1.45;">Sistema ya probado — configuración en Semanas 1–2, pruebas en Semana 3, en vivo en Semana 4. Después, $500/mes de mantenimiento y monitoreo.</p>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>Propuesta de Servicios 2026</span><span>AdSync AI Agency · Pág. 7 · Guía Semana 1–4</span><span>adsynciaagency@gmail.com</span></div>
+</div>
+
+
+<!-- HOJA 9 · SELECCIÓN + PAGOS -->
+<div class="page">
+  <div class="ph">
+    <svg class="logo-svg" viewBox="0 0 140 38" fill="none"><defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00C6FF"/><stop offset="100%" stop-color="#1570EF"/></linearGradient></defs><polygon points="12,30 20,8 28,30" fill="none" stroke="url(#g8)" stroke-width="2.5"/><line x1="15" y1="22" x2="25" y2="22" stroke="url(#g8)" stroke-width="2"/><text x="36" y="26" font-family="Inter,sans-serif" font-weight="800" font-size="18" fill="url(#g8)">AI</text><text x="36" y="35" font-family="Inter,sans-serif" font-size="7" letter-spacing="2.5" fill="white" opacity="0.5">ADSYNC AGENCY</text></svg>
+    <span class="ph-badge">Plan de Pagos</span>
+  </div>
+  <div class="pb">
+    <p class="ey">Selección de módulos y plan de pagos</p>
+    <h2 class="st">Elige los módulos que <span style="color:var(--gold);">quieres contratar.</span></h2>
+    <p style="font-size:10.5px;color:var(--m2);line-height:1.55;margin:3px 0 6px;">Puedes contratar uno, dos o los tres módulos. M1 y M2 se pagan 50/50 — mitad al firmar, mitad a la entrega.</p>
+    <div class="no bl" style="margin:0 0 8px;">
+      <span class="ni">📋</span>
+      <p><strong>Todo trabajo inicia con contrato firmado.</strong> El contrato especifica servicios, tiempos, pagos y condiciones de cancelación. Se envía para firma digital antes del primer pago.</p>
+    </div>
+
+    <div class="pay-mod">
+      <div class="pay-mod-h">
+        <div>
+          <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:3px;">Módulo 1 · Website Profesional</div>
+          <h3>Opción A — Catálogo + galería · o · Opción B — Video por servicio + reservas</h3>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div style="font-size:11px;color:var(--m1);">A: <span class="total" style="font-size:15px;">$2,000</span></div>
+          <div style="font-size:11px;color:var(--m1);">B: <span style="font-size:15px;font-weight:900;color:var(--cyan);">$3,000</span></div>
+        </div>
+      </div>
+      <div class="pay-row">
+        <div class="pay-half"><div class="lbl">Pago 1 · Al firmar el contrato</div><div class="amt">50%</div><div class="cond">A: $1,000 · B: $1,500 · Inicia la construcción de inmediato</div></div>
+        <div class="pay-half"><div class="lbl">Pago 2 · Al entregar el website</div><div class="amt">50%</div><div class="cond">A: $1,000 · B: $1,500 · Apruebas el sitio antes de pagar</div></div>
+      </div>
+    </div>
+
+    <div class="pay-mod" style="border-color:rgba(0,198,255,.2);">
+      <div class="pay-mod-h">
+        <div>
+          <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--cyan);margin-bottom:3px;">Módulo 2 · Automatizaciones</div>
+          <h3>4 automatizaciones base · Avisos de leads · Recibos · Resumen · Equipo</h3>
+        </div>
+        <div style="text-align:right;flex-shrink:0;">
+          <div class="total" style="color:var(--cyan);">$2,000</div>
+          <div style="font-size:10px;color:var(--green);font-weight:700;">+ $500/mes</div>
+        </div>
+      </div>
+      <div class="pay-row">
+        <div class="pay-half"><div class="lbl">Pago 1 · Al firmar el contrato</div><div class="amt">$1,000</div><div class="cond">Inicia la configuración del sistema</div></div>
+        <div class="pay-half"><div class="lbl">Pago 2 · Sistema en vivo</div><div class="amt">$1,000</div><div class="cond">SMS + recibos + avisos probados con el equipo · $500/mes desde el mes siguiente</div></div>
+      </div>
+    </div>
+
+    <div class="pay-mod" style="border-color:rgba(16,185,129,.2);">
+      <div class="pay-mod-h" style="margin-bottom:4px;">
+        <div>
+          <div style="font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--green);margin-bottom:3px;">Módulo 3 · Digital Growth Plan</div>
+          <h3>Social Media · 12 Videos · Meta Ads · SEO + AEO</h3>
+        </div>
+        <div class="total" style="color:var(--green);white-space:nowrap;">hasta $2,400/mes</div>
+      </div>
+      <div style="font-size:10px;color:var(--m2);line-height:1.5;">Social ($200) + Videos ($1,200) + Gestión de Ads ($700) + SEO ($300). Pagas solo los servicios que activas. Setup de redes ($300 de valor) incluido en el primer mes. Presupuesto de anuncios aparte, directo a Meta.</div>
+    </div>
+
+    <div class="ex">
+      <div><div class="rl">Ejemplo · M1 Opción A</div><div class="rp">$2,000</div></div>
+      <div><div class="rl">+ M3 completo · mes 1</div><div class="rp">$2,400</div></div>
+      <div><div class="rl">Desde el mes 2</div><div class="rp">hasta $2,400/mes</div></div>
+      <div class="tot"><div class="tl">Arranque</div><div class="tp">$4,400</div></div>
+    </div>
+
+    <div class="met" style="margin:4px 0;">
+      <div class="mc"><span class="mi">💳</span><h4>Tarjeta</h4><p>Visa / MC / Amex vía Square</p></div>
+      <div class="mc"><span class="mi">💲</span><h4>Zelle</h4><p>Instantáneo · sin comisión</p></div>
+      <div class="mc"><span class="mi">🏦</span><h4>Transferencia</h4><p>ACH / Bank Transfer</p></div>
+      <div class="mc"><span class="mi">💵</span><h4>Check</h4><p>A nombre de José Antonio Torres</p></div>
+    </div>
+    <div class="ctaf">
+      <div><h2>¿Listos para<span>empezar?</span></h2><p>Tony maneja cada cuenta directamente. Sin call centers ni intermediarios.</p></div>
+      <div class="ctacts">
+        <div class="cc"><div class="cci">📞</div><span>(209) 850-5872</span></div>
+        <div class="cc"><div class="cci">📱</div><span>(209) 627-5666</span></div>
+        <div class="cc"><div class="cci">✉</div><span>adsynciaagency@gmail.com</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span>Propuesta de Servicios 2026</span><span>AdSync AI Agency · Pág. 8 · Plan de Pagos · Confidencial</span><span>adsynciaagency@gmail.com</span></div>
+</div>
+
+</body>
+</html>
