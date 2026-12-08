@@ -17,7 +17,7 @@ C = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(C)
 UI, PAGINAS = C.cargar("es")
 
-FASE_COLOR = {0: "#F59E0B", 1: "#00C6FF", 2: "#F59E0B", 3: "#10B981", 4: "#A78BFA"}
+FASE_COLOR = {0: "#F59E0B", 1: "#00C6FF", 2: "#F59E0B", 3: "#10B981", 4: "#A78BFA", 5: "#F472B6"}
 ICON = {
     "monitor": "🖥️", "user": "👤", "users": "👥", "hardhat": "👷", "house": "🏠", "badge": "🪪",
     "phone-in": "📲", "phone": "📞", "mic": "🎙️", "bot": "🤖", "doc": "📄", "tag": "🏷️", "moon": "🌙",
@@ -47,6 +47,12 @@ def ic(name, cls="ic"):
 
 def color(f):
     return FASE_COLOR.get(f or 0, "#F59E0B")
+
+
+def precio_html(clave):
+    """Precio impreso, o "$ ____" para llenarlo a mano cuando la fase no lleva precio."""
+    v = C.precio(clave)
+    return '<span class="pbl">$<i></i></span>' if v == "$" else e(v)
 
 
 def lines(n, cls="ln"):
@@ -114,7 +120,7 @@ def b_recorrido(b, p):
     for i, s in enumerate(b["pasos"]):
         pasos.append(f'<div class="paso" style="--c:{color(s["fase"])}"><span class="pnum">{i + 1}</span>{e(s["texto"])}</div>')
     leyenda = "".join(
-        f'<span class="ley" style="--c:{color(f)}"><span class="dot"></span>{e(UI["fase_corto"][f])}</span>' for f in (1, 2, 3, 4)
+        f'<span class="ley" style="--c:{color(f)}"><span class="dot"></span>{e(UI["fase_corto"][f])}</span>' for f in sorted(UI["fase_corto"])
         if any(s["fase"] == f for s in b["pasos"]))
     return f'''<div class="reco"><div class="btit">{e(b["titulo"])}</div>
 <div class="pasos">{'<span class="flecha">→</span>'.join(pasos)}</div><div class="leyenda">{leyenda}</div></div>'''
@@ -175,7 +181,7 @@ def b_cierre(b, p):
     lis = "".join(f"<li>{md(i)}</li>" for i in b["incluye"])
     return f'''<div class="cierre"><div class="cinc"><div class="btit">{e(UI["incluye"])}</div><ul>{lis}</ul></div>
 <div class="cprecio" style="--c:{c}"><div class="cpl">{e(UI["inversion_fase"])}</div>
-<div class="cpp">{C.precio(b["precio_clave"])}</div><div class="cps">{e(UI["pago_unico"])} · {e(b["pagos"])}</div>
+<div class="cpp">{precio_html(b["precio_clave"])}</div><div class="cps">{e(UI["pago_unico"])} · {e(b["pagos"])}</div>
 <div class="cpt"><b>{e(UI["tiempo"])}:</b> {md(b["tiempo"])}</div>
 <div class="cdec"><span class="box"></span>{e(UI["si"])}<span class="box"></span>{e(UI["no"])}</div></div></div>'''
 
@@ -189,12 +195,14 @@ def b_notas(b, p):
 
 def b_inversion(b, p):
     filas = "".join(f'''<div class="ifila" style="--c:{color(f["fase"])}"><div class="ibar"></div><div class="itx"><h4>{e(f["titulo"])}</h4>
-<p>{md(f["desc"])}</p></div><div class="ipr">{C.precio(f["precio_clave"])}<small>{e(UI["pago_unico"])}</small></div></div>''' for f in b["filas"])
+<p>{md(f["desc"])}</p></div><div class="ipr">{precio_html(f["precio_clave"])}<small>{e(UI["pago_unico"])}</small></div></div>''' for f in b["filas"])
     mens = "".join(f'''<div class="imes"><div class="itx"><h4>{e(m["titulo"])}</h4><p>{md(m["desc"])}</p></div>
-<div class="ipr m">{C.precio(m["precio_clave"])}<small>{e(UI["por_mes"])}</small></div></div>''' for m in b.get("mensual", []))
+<div class="ipr m">{precio_html(m["precio_clave"])}<small>{e(UI["por_mes"])}</small></div></div>''' for m in b.get("mensual", []))
     notas = "".join(f"<li>{md(n)}</li>" for n in b.get("notas", []))
+    una = len(b.get("mensual", [])) == 1
+    mtit = "Mensualidad del sistema" if una else "Mensualidad · elija una"
     return f'''<div class="inv"><div class="btit">Por fase · pago único</div>{filas}
-<div class="btit" style="margin-top:10px">Mensualidad · elija una</div><div class="imeses">{mens}</div>
+<div class="btit" style="margin-top:10px">{mtit}</div><div class="imeses{' uno' if una else ''}">{mens}</div>
 <ul class="inotas">{notas}</ul></div>'''
 
 
@@ -261,6 +269,24 @@ def b_resuelve(b, p):
 def b_gana(b, p):
     lis = "".join(f"<li>{md(i)}</li>" for i in b["items"])
     return f'<div class="gana"><div class="gtit">Lo que usted gana</div><ul>{lis}</ul></div>'
+
+
+def b_esquema(b, p):
+    def item(i):
+        return (f'<div class="esi" style="--c:{color(i["fase"])}">{ic(i["icono"], "esic")}'
+                f'<div><h4>{e(i["titulo"])}</h4><p>{md(i["texto"])}</p></div></div>')
+    ent = "".join(item(i) for i in b["entradas"])
+    sal = "".join(item(i) for i in b["salidas"])
+    c = b["centro"]
+    lis = "".join(f"<li>{md(x)}</li>" for x in c["items"])
+    pie = f'<div class="fpie">{md(b["pie"])}</div>' if b.get("pie") else ""
+    return f'''<div class="esq">
+<div class="escol"><div class="btit">{e(b["entradas_titulo"])}</div>{ent}</div>
+<div class="esar">→</div>
+<div class="escen" style="--c:{color(c["fase"])}">{ic(c["icono"], "esbig")}<h3>{e(c["titulo"])}</h3><ul>{lis}</ul></div>
+<div class="esar">→</div>
+<div class="escol"><div class="btit">{e(b["salidas_titulo"])}</div>{sal}</div>
+</div>{pie}'''
 
 
 BLOQUES = {k[2:]: v for k, v in globals().items() if k.startswith("b_")}

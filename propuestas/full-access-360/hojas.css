@@ -233,3 +233,23 @@ strong{color:var(--white);}
 .gana ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
 .gana li{font-size:10.8px;font-weight:700;line-height:1.35;display:flex;gap:6px;}
 .gana li::before{content:"★";color:var(--green);flex-shrink:0;}
+
+/* v3: precio en blanco, mensualidad única, esquema */
+.pbl{display:inline-flex;align-items:flex-end;gap:4px;}
+.pbl i{display:inline-block;width:120px;border-bottom:2px solid currentColor;opacity:.55;height:.9em;}
+.ipr .pbl i{width:84px;}
+.imeses.uno{grid-template-columns:1fr;}
+.esq{display:grid;grid-template-columns:1fr 18px 1.05fr 18px 1fr;align-items:center;gap:6px;}
+.escol{display:flex;flex-direction:column;gap:6px;}
+.esi{display:flex;gap:8px;align-items:flex-start;background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:9px;padding:8px 10px;}
+.esi h4{font-size:11px;font-weight:700;margin:0 0 2px;}
+.esi p{font-size:9.5px;color:var(--m1);margin:0;line-height:1.35;}
+.esic{font-size:15px;line-height:1;}
+.esar{color:var(--gold);font-size:18px;font-weight:900;text-align:center;}
+.escen{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 18%,var(--bg2)),var(--bg2));border:2px solid var(--c);border-radius:14px;padding:16px 14px;text-align:center;}
+.escen h3{font-size:15px;font-weight:900;margin:6px 0 8px;color:var(--white);}
+.escen ul{list-style:none;padding:0;margin:0;text-align:left;display:flex;flex-direction:column;gap:5px;}
+.escen li{font-size:10px;line-height:1.35;padding-left:14px;position:relative;}
+.escen li::before{content:"✓";position:absolute;left:0;color:var(--c);font-weight:900;}
+.esbig{font-size:28px;line-height:1;}
+.hchip:last-child:nth-child(odd){grid-column:1/-1;}
