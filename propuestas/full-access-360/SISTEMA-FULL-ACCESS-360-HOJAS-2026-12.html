@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema Full Access 360 — Propuesta por fases</title><style>/*
+VOICE: propuesta "Sistema por fases" AdSync — clara, de autoridad, usted
+IDEA: hojas carta (8.5x11) para imprimir y dejar con el cliente; el cliente marca y anota
+COLOUR/TYPE: navy AdSync, dorado; cada fase con su color (1 cian, 2 dorado, 3 verde, 4 violeta); Inter
+*/
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#091A2C;--bg2:#0D2040;--bg3:#071425;
+  --gold:#F59E0B;--cyan:#00C6FF;--green:#10B981;--violet:#A78BFA;
+  --white:#FFFFFF;--m1:rgba(255,255,255,0.55);--m2:rgba(255,255,255,0.78);
+  --bd:rgba(255,255,255,0.08);--bd2:rgba(255,255,255,0.14);
+}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#0D1B2E;color:var(--white);font-size:12px;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:20px 0;}
+.page{width:8.5in;height:11in;overflow:hidden;background:var(--bg);margin:0 auto 20px;display:flex;flex-direction:column;box-shadow:0 6px 40px rgba(0,0,0,0.55);position:relative;}
+@media print{@page{size:8.5in 11in;margin:0;}body{background:#091A2C;margin:0;padding:0;}.page{margin:0!important;box-shadow:none!important;page-break-after:always;break-after:page;}}
+@media screen and (max-width:860px){.page{zoom:calc(100vw / 8.5in);}}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:13px 44px;border-bottom:1px solid var(--bd);flex-shrink:0;}
+.adlogo{font-size:17px;font-weight:900;letter-spacing:-.3px;line-height:1;}
+.adlogo span{display:block;font-size:7.5px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);margin-top:3px;}
+.phr{display:flex;align-items:center;gap:8px;}
+.ph-badge{font-size:8px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(245,158,11,.3);padding:4px 13px;border-radius:100px;}
+.fchip{font-size:8px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);padding:4px 11px;border-radius:100px;}
+.pb{flex:1;padding:22px 44px 14px;display:flex;flex-direction:column;overflow:hidden;gap:10px;}
+.pf{padding:8px 44px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;font-size:8.5px;color:rgba(255,255,255,.3);flex-shrink:0;}
+.ey{font-size:8.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:5px;}
+.btit{font-size:8.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--m1);margin-bottom:7px;}
+h4{font-size:11.5px;font-weight:700;line-height:1.3;margin-bottom:2px;}
+p{font-size:10.5px;color:var(--m2);line-height:1.5;}
+strong{color:var(--white);}
+
+/* portada */
+.cover{background:radial-gradient(circle at 92% 8%,rgba(0,198,255,.16),transparent 38%),radial-gradient(circle at 0% 100%,rgba(245,158,11,.12),transparent 42%),var(--bg);}
+.cover .pb{justify-content:center;padding:30px 56px;}
+.hero h1{font-size:54px;font-weight:900;line-height:1.02;letter-spacing:-1.5px;margin:8px 0 16px;}
+.hero h1 span{color:var(--gold);}
+.hero .ey{font-size:10px;}
+.htx{font-size:14px;line-height:1.6;color:var(--m2);max-width:6.2in;margin-bottom:24px;}
+.hchips{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:28px;}
+.hchip{display:flex;align-items:center;gap:9px;background:var(--bg2);border:1px solid var(--bd2);border-left:3px solid var(--c);border-radius:9px;padding:12px 14px;font-size:12px;font-weight:700;}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--c);flex-shrink:0;display:inline-block;}
+.hpara{font-size:11px;color:var(--m1);border-top:1px solid var(--bd2);padding-top:14px;line-height:1.6;}
+
+/* encabezado */
+.enc h2{font-size:25px;font-weight:800;line-height:1.15;letter-spacing:-.4px;margin-bottom:4px;}
+.lead{font-size:11.5px;color:var(--m2);max-width:6.8in;}
+
+/* nota */
+.no{border-radius:7px;padding:10px 13px;display:flex;gap:9px;align-items:flex-start;border-left:3px solid;background:rgba(255,255,255,.03);}
+.ni{font-size:13px;flex-shrink:0;}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+.stat{background:var(--bg2);border:1px solid var(--bd);border-radius:8px;padding:10px;text-align:center;}
+.stat b{display:block;font-size:20px;font-weight:900;color:var(--gold);}
+.stat span{font-size:9px;color:var(--m1);}
+
+/* problemas */
+.probs{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.prob{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:12px 13px;display:flex;gap:11px;}
+.pn{font-size:22px;font-weight:900;color:rgba(245,158,11,.55);line-height:1;flex-shrink:0;}
+.fuente{font-size:8.5px;color:rgba(255,255,255,.35);font-style:italic;}
+
+/* roles */
+.roles{display:flex;flex-direction:column;gap:8px;}
+.rgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.role{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:13px 14px;display:flex;gap:11px;}
+.ric{font-size:22px;flex-shrink:0;line-height:1;}
+.rsub{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--cyan);background:rgba(0,198,255,.1);padding:2px 6px;border-radius:4px;margin-left:4px;vertical-align:2px;}
+.rcentro{display:flex;gap:12px;align-items:center;background:linear-gradient(90deg,rgba(245,158,11,.14),rgba(0,198,255,.10));border:1px solid rgba(245,158,11,.4);border-radius:12px;padding:14px 18px;}
+.rcentro h4{font-size:14px;color:var(--gold);}
+
+/* recorrido */
+.reco{background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:13px 14px;}
+.pasos{display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;}
+.paso{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:600;background:color-mix(in srgb,var(--c) 10%,transparent);border:1px solid color-mix(in srgb,var(--c) 40%,transparent);border-radius:100px;padding:4px 10px 4px 4px;}
+.pnum{width:17px;height:17px;border-radius:50%;background:var(--c);color:#06121F;font-size:9px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+.flecha{color:var(--m1);font-size:11px;}
+.leyenda{display:flex;gap:14px;margin-top:9px;}
+.ley{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--m1);}
+
+/* flujo */
+.flujo{display:flex;flex-direction:column;gap:6px;}
+.frow{display:flex;gap:10px;align-items:stretch;}
+.fn{width:24px;height:24px;border-radius:50%;color:#06121F;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:9px;}
+.fbody{flex:1;display:flex;gap:11px;align-items:center;background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:9px 13px;}
+.fsplit{gap:8px;padding:7px 9px;}
+.fhalf{flex:1;display:flex;gap:9px;align-items:center;}
+.fsplit .fhalf+.fhalf{border-left:1px dashed var(--bd2);padding-left:9px;}
+.obien{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);flex-shrink:0;}
+.fic{font-size:19px;flex-shrink:0;line-height:1;}
+.fpie{font-size:10px;color:var(--m1);font-style:italic;padding-left:34px;}
+
+/* tarjetas */
+.tars{display:grid;gap:8px;}
+.tar{background:var(--bg2);border:1px solid var(--bd);border-radius:9px;padding:12px 13px;}
+.tic{font-size:19px;display:block;margin-bottom:5px;line-height:1;}
+
+/* ramas */
+.ramas{display:flex;flex-direction:column;gap:8px;}
+.rorigen{display:flex;gap:11px;align-items:center;background:var(--bg3);border:1px solid var(--bd2);border-radius:10px;padding:11px 14px;}
+.rcols{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;}
+.rama{background:var(--bg2);border:1px solid var(--bd);border-top:3px solid var(--c);border-radius:9px;padding:10px 11px;}
+.rtag{font-size:10px;font-weight:800;letter-spacing:.8px;color:var(--c);margin-bottom:6px;}
+.rdisp{font-size:7.5px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--m1);margin-bottom:5px;}
+.rama ul{list-style:none;display:flex;flex-direction:column;gap:5px;}
+.rama li{font-size:9.8px;color:var(--m2);line-height:1.35;display:flex;gap:5px;}
+.rama li::before{content:"→";color:var(--c);font-weight:700;flex-shrink:0;}
+
+/* maqueta */
+.maq{background:#F8FAFC;border-radius:10px;overflow:hidden;color:#0F172A;border:1px solid var(--bd2);}
+.mtop{display:flex;align-items:center;gap:10px;background:#E2E8F0;padding:7px 12px;}
+.mdots{display:flex;gap:4px;}
+.mdots i{width:8px;height:8px;border-radius:50%;background:#CBD5E1;display:block;}
+.mtit{font-size:10.5px;font-weight:700;flex:1;}
+.mej{font-size:7.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#64748B;background:#fff;border:1px solid #CBD5E1;padding:2px 7px;border-radius:100px;}
+.maq table{width:100%;border-collapse:collapse;}
+.maq th{text-align:left;font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#64748B;padding:7px 12px;border-bottom:1px solid #E2E8F0;}
+.maq td{font-size:10px;padding:8px 12px;border-bottom:1px solid #EEF2F7;vertical-align:top;color:#1E293B;}
+.maq td:first-child{font-weight:700;white-space:nowrap;}
+.est{display:inline-block;font-size:8.5px;font-weight:700;padding:2px 7px;border-radius:5px;white-space:nowrap;}
+.est.ok{background:#DCFCE7;color:#166534;}
+.est.warn{background:#FEF3C7;color:#92400E;}
+.est.info{background:#E0F2FE;color:#075985;}
+.mpie{font-size:9.5px;color:#475569;padding:7px 12px;background:#F1F5F9;}
+
+/* cierre */
+.cierre{display:grid;grid-template-columns:1.35fr 1fr;gap:12px;}
+.cinc{background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:13px 15px;}
+.cinc ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.cinc li{font-size:10.5px;color:var(--m2);display:flex;gap:7px;line-height:1.4;}
+.cinc li::before{content:"✓";color:var(--green);font-weight:800;flex-shrink:0;}
+.cprecio{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--bg2)),var(--bg2));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;}
+.cpl{font-size:8.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:var(--m1);}
+.cpp{font-size:40px;font-weight:900;color:var(--white);line-height:1.1;margin:4px 0 2px;}
+.cps{font-size:9.5px;color:var(--c);font-weight:600;margin-bottom:10px;}
+.cpt{font-size:10px;color:var(--m2);line-height:1.5;border-top:1px solid var(--bd2);padding-top:9px;}
+.cpt b{color:var(--white);}
+.cdec{margin-top:auto;padding-top:14px;display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:700;}
+.box{width:14px;height:14px;border:1.5px solid var(--m1);border-radius:3px;display:inline-block;flex-shrink:0;margin-left:8px;}
+.box:first-child{margin-left:0;}
+
+/* notas y líneas */
+.notas{background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:12px 15px;}
+.ncols{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.nq{font-size:10px;font-weight:700;color:var(--m2);display:flex;align-items:center;gap:6px;margin-bottom:2px;}
+.sg{width:17px;height:17px;border-radius:50%;background:rgba(245,158,11,.15);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex-shrink:0;}
+.ln{height:24px;border-bottom:1px solid rgba(255,255,255,.18);}
+
+/* inversión */
+.inv{display:flex;flex-direction:column;gap:6px;}
+.ifila,.imes{display:flex;align-items:center;gap:14px;background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:11px 15px;position:relative;overflow:hidden;}
+.ibar{position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c);}
+.itx{flex:1;}
+.ipr{font-size:22px;font-weight:900;color:var(--green);text-align:right;white-space:nowrap;line-height:1.1;}
+.ipr small{display:block;font-size:8.5px;font-weight:500;color:var(--m1);}
+.ipr.m{color:var(--cyan);}
+.imeses{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.inotas{list-style:none;display:flex;flex-direction:column;gap:4px;margin-top:8px;}
+.inotas li{font-size:10px;color:var(--m2);display:flex;gap:7px;line-height:1.45;}
+.inotas li::before{content:"•";color:var(--gold);font-weight:800;}
+
+/* mejoras / libreta */
+.libre{background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:10px 15px;}
+.libreta{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;}
+.lcol{background:var(--bg3);border:1px solid var(--bd);border-radius:10px;padding:12px 13px;}
+.lcol .ln{height:34px;}
+
+/* contacto */
+.ctaf{background:var(--bg2);border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:22px;}
+.ctaf h2{font-size:21px;font-weight:900;line-height:1.15;color:var(--gold);}
+.ctaf p{margin-top:4px;}
+.ctacts{display:flex;flex-direction:column;gap:6px;}
+.cc{display:flex;align-items:center;gap:8px;}
+.cci{width:26px;height:26px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;}
+.cc span{font-size:12.5px;font-weight:600;}
+
+/* preguntas */
+.pgr{background:var(--bg2);border:1px solid var(--bd);border-left:3px solid var(--c);border-radius:10px;padding:11px 14px;}
+.pgh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px;}
+.pgt{font-size:11.5px;font-weight:800;color:var(--c);}
+.pdec{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:600;color:var(--m2);white-space:nowrap;}
+.pdec .box{width:12px;height:12px;margin-left:7px;}
+.pq{display:flex;align-items:flex-end;gap:8px;}
+.pq span{font-size:10.3px;color:var(--m2);flex-shrink:0;max-width:62%;padding-bottom:3px;}
+.pq .ln{flex:1;height:22px;}
+
+/* escala y relleno de la hoja */
+.pbi{zoom:1.42;flex:1;display:flex;flex-direction:column;gap:10px;min-height:0;}
+.cover .pbi{zoom:1.12;flex:0 0 auto;}
+.pb{gap:0;}
+.notas,.libre{flex:1;display:flex;flex-direction:column;}
+.ncols{flex:1;}
+.ncol,.lcol,.libre{display:flex;flex-direction:column;}
+.rule{flex:1;background:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,rgba(255,255,255,.2) 25px,rgba(255,255,255,.2) 26px);}
+.libreta{flex:1;}
+
+#inversion .pbi{zoom:1.3;}
+.pgr{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;}
+.cierre{grid-template-columns:1.25fr 1fr;}
+.cdec{font-size:9.5px;white-space:nowrap;gap:4px;}
+.cdec .box{margin-left:10px;}
+.pbi > *:not(.notas):not(.libre):not(.libreta):not(.pgr){flex-shrink:0;}
+</style></head>
+<body>
+<div class="page cover" id="portada">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="hero">
+  <div class="ey">Propuesta de sistema · Diciembre 2026</div>
+  <h1>El sistema<br><span>Full Access 360.</span></h1>
+  <p class="htx">Un solo sistema que conecta las llamadas, las cotizaciones, el equipo en campo y los clientes que regresan, para que usted sepa en todo momento quién contestó, qué se prometió y qué trabajo sigue. Se construye por fases: usted decide cuál y cuándo.</p>
+  <div class="hchips"><div class="hchip" style="--c:#00C6FF"><span class="dot"></span>Fase 1 · Llamadas y oficina conectada</div><div class="hchip" style="--c:#F59E0B"><span class="dot"></span>Fase 2 · Cotizaciones, recibos y cobro</div><div class="hchip" style="--c:#10B981"><span class="dot"></span>Fase 3 · Equipo en campo</div><div class="hchip" style="--c:#A78BFA"><span class="dot"></span>Fase 4 · Clientes que regresan y reseñas</div></div>
+  <div class="hpara">Preparado para <strong>Full Access 360 Exterior Cleaning</strong> · Lodi, Stockton, Galt y ciudades vecinas · Por José Antonio Torres, AdSync AI Agency</div>
+</div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 1 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="diagnostico">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#F59E0B">Lo que nos contó</div>
+<h2>Un equipo que ya trabaja <span style="color:#F59E0B">en toda la zona.</span></h2><p class="lead">Limpieza exterior en Lodi, Stockton, Galt y las ciudades vecinas de San Joaquin y Sacramento, con un equipo de cuatro personas.</p></div><div class="no" style="border-color:#F59E0B"><span class="ni">💡</span><p><strong>Lo que usted pidió:</strong> un sistema que le dé el control de quién toma cada llamada, qué se le dijo al cliente y en qué quedó. Eso es la Fase 1. Lo demás se suma cuando usted decida.</p></div><div class="enc"><div class="ey" style="color:#F59E0B">Dónde se va el trabajo</div>
+<h2>Lo que hoy depende <span style="color:#F59E0B">de la memoria.</span></h2><p class="lead">No es falta de clientes: es que cada llamada, cotización y recordatorio pasa por el teléfono de alguien.</p></div><div class="probs"><div class="prob"><div class="pn">01</div><div><h4>No se sabe quién contestó</h4>
+<p>Cuando entra una llamada, no queda registro de quién la tomó, qué pidió el cliente ni qué precio se le dio. Si el cliente vuelve a llamar, hay que empezar de cero.</p></div></div><div class="prob"><div class="pn">02</div><div><h4>Llamadas que se pierden en campo</h4>
+<p>Con la máquina prendida o las manos ocupadas no se oye el teléfono. Una llamada sin contestar casi siempre es un cliente que le marca a otro.</p></div></div><div class="prob"><div class="pn">03</div><div><h4>Cotizaciones sin seguimiento</h4>
+<p>Se manda el precio por texto y, si el cliente no contesta, nadie vuelve a escribirle. No hay lista de quién está pendiente ni desde cuándo.</p></div></div><div class="prob"><div class="pn">04</div><div><h4>Clientes que no regresan</h4>
+<p>La limpieza exterior se repite cada 6 o 12 meses. Si nadie le recuerda al cliente, cuando le toca otra vez ya no se acuerda de quién se la hizo.</p></div></div></div><div class="fuente">Fuentes: lo que nos platicó sobre cómo trabaja hoy y lo que vemos en otros negocios de servicios en campo.</div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 2 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="mapa">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#F59E0B">Cómo funciona todo junto</div>
+<h2>Cuatro personas, <span style="color:#F59E0B">un solo sistema.</span></h2><p class="lead">Cada quien ve solo lo que le toca. Lo que hace uno le llega solo al que sigue.</p></div><div class="roles">
+<div class="rgrid"><div class="role"><span class="ric">👤</span><div><h4>Dirección <span class="rsub">el dueño</span></h4>
+<p>Ve todo: quién contestó cada llamada, qué se cotizó, la agenda del día y qué trabajos se terminaron.</p></div></div><div class="role"><span class="ric">👥</span><div><h4>Quien contesta <span class="rsub">una cuenta por persona</span></h4>
+<p>Sus llamadas con el resumen. Marca qué pasó y agenda; el sistema manda confirmaciones y recordatorios.</p></div></div></div>
+<div class="rcentro"><span class="ric">🖥️</span><div><h4>El sistema</h4><p>Guarda cada llamada, cotización, foto, recibo y reseña en un solo lugar.</p></div></div>
+<div class="rgrid"><div class="role"><span class="ric">🧽</span><div><h4>El equipo en campo <span class="rsub">desde el celular</span></h4>
+<p>Su ruta del día, fotos de antes y después, y el botón de &quot;terminado&quot;.</p></div></div><div class="role"><span class="ric">🏠</span><div><h4>El cliente <span class="rsub">sin contraseñas</span></h4>
+<p>Confirma su cita con un toque, recibe su recibo, deja su reseña y le llega el recordatorio cuando le toca otra vez.</p></div></div></div></div><div class="reco"><div class="btit">El recorrido de un cliente, de la primera llamada a la siguiente limpieza</div>
+<div class="pasos"><div class="paso" style="--c:#00C6FF"><span class="pnum">1</span>Llama</div><span class="flecha">→</span><div class="paso" style="--c:#00C6FF"><span class="pnum">2</span>Se agenda</div><span class="flecha">→</span><div class="paso" style="--c:#00C6FF"><span class="pnum">3</span>Confirma</div><span class="flecha">→</span><div class="paso" style="--c:#F59E0B"><span class="pnum">4</span>Cotización</div><span class="flecha">→</span><div class="paso" style="--c:#F59E0B"><span class="pnum">5</span>Seguimiento</div><span class="flecha">→</span><div class="paso" style="--c:#10B981"><span class="pnum">6</span>Trabajo con fotos</div><span class="flecha">→</span><div class="paso" style="--c:#F59E0B"><span class="pnum">7</span>Recibo y pago</div><span class="flecha">→</span><div class="paso" style="--c:#A78BFA"><span class="pnum">8</span>Reseña</div><span class="flecha">→</span><div class="paso" style="--c:#A78BFA"><span class="pnum">9</span>Siguiente limpieza</div></div><div class="leyenda"><span class="ley" style="--c:#00C6FF"><span class="dot"></span>Fase 1</span><span class="ley" style="--c:#F59E0B"><span class="dot"></span>Fase 2</span><span class="ley" style="--c:#10B981"><span class="dot"></span>Fase 3</span><span class="ley" style="--c:#A78BFA"><span class="dot"></span>Fase 4</span></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 3 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f1-llamadas">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#00C6FF">Fase 1 · Llamadas y oficina conectada</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#00C6FF">Fase 1 · Llamadas y oficina conectada · 1 de 5</div>
+<h2>Ninguna llamada <span style="color:#00C6FF">se pierde.</span></h2><p class="lead">Su número de siempre, con cada llamada grabada, escrita y resumida. Si nadie contesta, contesta un asistente automático.</p></div><div class="flujo"><div class="btit">Qué pasa cuando alguien llama</div><div class="frow"><div class="fn" style="background:#00C6FF">1</div><div class="fbody"><span class="fic">📲</span><div><h4>El cliente llama</h4><p>A su número de siempre: el mismo de Google y de sus camionetas.</p></div></div></div><div class="frow"><div class="fn" style="background:#00C6FF">2</div><div class="fbody"><span class="fic">🎙️</span><div><h4>Aviso de grabación</h4><p>Un mensaje corto, en inglés y español, avisa que la llamada se graba, como pide la ley de California.</p></div></div></div><div class="frow"><div class="fn" style="background:#00C6FF">3</div><div class="fbody fsplit"><div class="fhalf"><span class="fic">👥</span><div><h4>Contesta su equipo</h4><p>Suena en el celular de quien le toca, como siempre.</p></div></div><div class="obien">o bien</div><div class="fhalf"><span class="fic">🤖</span><div><h4>Asistente automático</h4><p>Si nadie contesta, fuera de horario y en fines de semana.</p></div></div></div></div><div class="frow"><div class="fn" style="background:#00C6FF">4</div><div class="fbody"><span class="fic">📄</span><div><h4>Se graba y se escribe</h4><p>La llamada queda grabada y convertida a texto, palabra por palabra.</p></div></div></div><div class="frow"><div class="fn" style="background:#00C6FF">5</div><div class="fbody"><span class="fic">🏷️</span><div><h4>Resumen con etiqueta</h4><p>Dos líneas de qué pidió el cliente: AGENDÓ, COTIZÓ, SEGUIMIENTO o NO LE INTERESA.</p></div></div></div><div class="fpie">Todo esto aparece en el portal minutos después de colgar.</div></div><div class="tars" style="grid-template-columns:repeat(3,1fr)"><div class="tar"><span class="tic">🌙</span><h4>El asistente cuando nadie contesta</h4><p>Dice que es un asistente automático, toma nombre, dirección, ciudad y qué quiere limpiar, y deja la cita o el recado. No da precios.</p></div><div class="tar"><span class="tic">🔔</span><h4>Aviso de lead al momento</h4><p>Cada llamada nueva le llega a usted por texto con nombre, teléfono, ciudad y servicio. Ningún cliente se queda esperando.</p></div><div class="tar"><span class="tic">🔁</span><h4>Su número sigue siendo suyo</h4><p>Se traslada a nuestro sistema con una carta de autorización a nombre de la compañía. Si algún día se va, se lo lleva.</p></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 4 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f1-equipo">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#00C6FF">Fase 1 · Llamadas y oficina conectada</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#00C6FF">Fase 1 · Llamadas y oficina conectada · 2 de 5</div>
+<h2>Usted sabe quién contestó <span style="color:#00C6FF">cada llamada.</span></h2><p class="lead">Cada persona contesta desde la app del sistema con su propia cuenta. Al colgar marca qué pasó y, con un toque, el sistema hace lo que sigue.</p></div><div class="ramas"><div class="rorigen"><span class="fic">📞</span><div><h4>Termina la llamada</h4><p>En el portal ya está la llamada, con el resumen y el nombre de quien contestó. La persona elige qué pasó:</p></div></div>
+<div class="rcols"><div class="rama" style="--c:#10B981"><div class="rtag"><span class="">📅</span> AGENDÓ</div>
+<div class="rdisp">Lo que pasa solo</div><ul><li>La cita cae en la agenda</li><li>Al cliente le llega su confirmación</li><li>A usted le llega el aviso: cita nueva</li></ul></div><div class="rama" style="--c:#F59E0B"><div class="rtag"><span class="">📄</span> COTIZÓ</div>
+<div class="rdisp">Lo que pasa solo</div><ul><li>Entra a &quot;cotizaciones abiertas&quot; con su monto</li><li>Arranca el seguimiento (Fase 2)</li><li>Usted ve cuánto hay cotizado</li></ul></div><div class="rama" style="--c:#00C6FF"><div class="rtag"><span class="">⏰</span> SEGUIMIENTO</div>
+<div class="rdisp">Lo que pasa solo</div><ul><li>Se pone la fecha para volver a llamar</li><li>Ese día el portal se lo recuerda</li><li>Si nadie lo atiende, le avisa a usted</li></ul></div><div class="rama" style="--c:#94A3B8"><div class="rtag"><span class="">✖️</span> NO LE INTERESA</div>
+<div class="rdisp">Lo que pasa solo</div><ul><li>Se archiva con el motivo</li><li>No le vuelven a llegar mensajes</li><li>Cuenta en el reporte del lunes</li></ul></div></div></div><div class="maq"><div class="mtop"><span class="mdots"><i></i><i></i><i></i></span><span class="mtit">Así se ve el portal de una persona del equipo</span>
+<span class="mej">Ejemplo · datos ficticios</span></div><table><thead><tr><th>Hora</th><th>Cliente</th><th>Resumen de la llamada</th><th>Resultado</th></tr></thead><tbody><tr><td>8:15 AM</td><td>Sra. Martínez · Lodi</td><td>Lavado de casa de un piso y limpieza del driveway; quiere antes del sábado.</td><td><span class="est ok">AGENDÓ · jue 9:00</span></td></tr><tr><td>11:40 AM</td><td>Sr. Johnson · Stockton</td><td>Ventanas por fuera, casa de dos pisos; va a mandar fotos.</td><td><span class="est warn">SEGUIMIENTO · vie</span></td></tr><tr><td>2:20 PM</td><td>Oficina dental · Galt</td><td>Banquetas y entrada del local una vez al mes.</td><td><span class="est info">COTIZÓ</span></td></tr></tbody></table><div class="mpie">Cada persona ve solo sus llamadas; usted ve las de todos.</div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 5 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f1-direccion">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#00C6FF">Fase 1 · Llamadas y oficina conectada</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#00C6FF">Fase 1 · Llamadas y oficina conectada · 3 de 5</div>
+<h2>Su día completo, <span style="color:#00C6FF">sin preguntar.</span></h2><p class="lead">Desde el celular: los trabajos de hoy y de la semana, qué está confirmado, quién de su equipo contestó qué y de qué se habló en cada llamada.</p></div><div class="maq"><div class="mtop"><span class="mdots"><i></i><i></i><i></i></span><span class="mtit">Portal de dirección · Hoy, jueves</span>
+<span class="mej">Ejemplo · datos ficticios</span></div><table><thead><tr><th>Hora</th><th>Trabajo</th><th>Estado</th><th>Lo agendó</th></tr></thead><tbody><tr><td>9:00 AM</td><td>Lavado de casa + driveway · Lodi</td><td><span class="est ok">✓ Confirmada</span></td><td>Persona 2</td></tr><tr><td>12:30 PM</td><td>Ventanas por fuera · Stockton</td><td><span class="est ok">✓ Confirmada</span></td><td>Asistente (nadie contestó)</td></tr><tr><td>3:30 PM</td><td>Estimado en sitio · Galt</td><td><span class="est warn">⏳ Sin confirmar</span></td><td>Persona 3</td></tr></tbody></table><div class="mpie">Con un toque en cada trabajo: dirección, mapa, fotos del cliente y la llamada completa.</div></div><div class="tars" style="grid-template-columns:repeat(4,1fr)"><div class="tar"><span class="tic">🗓️</span><h4>Hoy y la semana</h4><p>Cada trabajo con su estado: agendado, confirmado, terminado o cobrado.</p></div><div class="tar"><span class="tic">👥</span><h4>Panel por persona</h4><p>Cuántas llamadas contestó cada quien, qué resultados marcó y de qué se habló.</p></div><div class="tar"><span class="tic">🔔</span><h4>Avisos al momento</h4><p>Cita nueva, cita confirmada, cliente que pidió cambio, llamada perdida y cotización grande sin respuesta.</p></div><div class="tar"><span class="tic">💬</span><h4>Todo el historial</h4><p>Cada llamada, texto y foto con el cliente, en orden, en una sola pantalla.</p></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 6 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f1-cita">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#00C6FF">Fase 1 · Llamadas y oficina conectada</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#00C6FF">Fase 1 · Llamadas y oficina conectada · 4 de 5</div>
+<h2>La cita, <span style="color:#00C6FF">de principio a fin.</span></h2><p class="lead">Desde que se agenda hasta que su equipo llega a la casa, sin tener que llamar para confirmar.</p></div><div class="flujo"><div class="btit">Una cita, paso por paso</div><div class="frow"><div class="fn" style="background:#00C6FF">1</div><div class="fbody"><span class="fic">📅</span><div><h4>Se agenda</h4><p>Quien contestó o el asistente la ponen en la agenda.</p></div></div></div><div class="frow"><div class="fn" style="background:#00C6FF">2</div><div class="fbody"><span class="fic">📸</span><div><h4>Fotos del cliente</h4><p>Le llega un link para mandar fotos de la casa o del área a limpiar. Usted cotiza sin manejar.</p></div></div></div><div class="frow"><div class="fn" style="background:#00C6FF">3</div><div class="fbody"><span class="fic">✉️</span><div><h4>Confirmación</h4><p>Le llega al cliente con dos botones: Confirmo / Cambiar.</p></div></div></div><div class="frow"><div class="fn" style="background:#00C6FF">4</div><div class="fbody"><span class="fic">🔔</span><div><h4>Recordatorios</h4><p>Un día antes y la mañana del trabajo, al cliente y a quien va a ir.</p></div></div></div><div class="frow"><div class="fn" style="background:#00C6FF">5</div><div class="fbody"><span class="fic">📍</span><div><h4>El trabajo</h4><p>Su equipo llega con dirección, mapa, fotos y las notas de la llamada.</p></div></div></div></div><div class="tars" style="grid-template-columns:repeat(3,1fr)"><div class="tar"><span class="tic">🗺️</span><h4>Días por zona</h4><p>Se pueden apartar días para Lodi, Stockton y Galt, para no cruzar la zona dos veces en un mismo día.</p></div><div class="tar"><span class="tic">🌧️</span><h4>Cambios por clima</h4><p>Si un trabajo se mueve por lluvia, el cliente recibe el aviso y elige nueva fecha con un toque.</p></div><div class="tar"><span class="tic">💬</span><h4>Mensajes de texto</h4><p>Las telefónicas piden un registro que tarda de 2 a 4 semanas. Mientras tanto, todo sale por correo. El cliente autoriza los textos por escrito, nunca solo de palabra.</p></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 7 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f1-cierre">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#00C6FF">Fase 1 · Llamadas y oficina conectada</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#00C6FF">Fase 1 · Llamadas y oficina conectada · 5 de 5</div>
+<h2>Fase 1, <span style="color:#00C6FF">lo que incluye.</span></h2><p class="lead">Es la base de todo y lo que usted pidió: el control de las llamadas. Las demás fases se conectan a lo que se arma aquí.</p></div><div class="cierre"><div class="cinc"><div class="btit">Lo que incluye</div><ul><li>Traslado de su número a nuestro sistema (sigue siendo suyo) y aviso de grabación</li><li>Grabación, transcripción y resumen de cada llamada</li><li>Asistente automático cuando nadie contesta</li><li>4 cuentas: usted y tres personas de su equipo</li><li>Aviso de cada lead nuevo a su celular</li><li>Portal de dirección: hoy, semana, panel por persona, avisos e historial</li><li>Confirmación Confirmo / Cambiar, recordatorios y link para fotos del cliente</li><li>Capacitación a su equipo</li></ul></div>
+<div class="cprecio" style="--c:#00C6FF"><div class="cpl">Inversión de la fase</div>
+<div class="cpp">$4,000</div><div class="cps">pago único · 50% al iniciar · 50% al terminar</div>
+<div class="cpt"><b>Tiempo:</b> 3 a 5 semanas. El traslado del número y el registro de los textos toman de 2 a 4.</div>
+<div class="cdec"><span class="box"></span>Sí, la quiero<span class="box"></span>Por ahora no</div></div></div><div class="notas"><div class="btit">Notas de esta fase</div><div class="ncols">
+<div class="ncol"><div class="nq"><span class="sg">+</span>¿Qué le gustaría agregar a esta fase?</div><div class="rule" style="min-height:96px"></div></div>
+<div class="ncol"><div class="nq"><span class="sg">−</span>¿Qué le gustaría quitar?</div><div class="rule" style="min-height:96px"></div></div></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 8 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f2-cotizacion">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#F59E0B">Fase 2 · Cotizaciones, recibos y cobro</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#F59E0B">Fase 2 · Cotizaciones, recibos y cobro · 1 de 3</div>
+<h2>La cotización <span style="color:#F59E0B">no se enfría.</span></h2><p class="lead">La cotización sale con su logo y, si el cliente no contesta, el sistema le da seguimiento solo.</p></div><div class="flujo"><div class="btit">Una cotización, del envío a la respuesta</div><div class="frow"><div class="fn" style="background:#F59E0B">1</div><div class="fbody"><span class="fic">📄</span><div><h4>Sale la cotización</h4><p>Con su logo, el servicio, el precio y un botón para aceptarla.</p></div></div></div><div class="frow"><div class="fn" style="background:#F59E0B">2</div><div class="fbody"><span class="fic">⏰</span><div><h4>Día 2</h4><p>Mensaje corto: ¿pudo ver la cotización? ¿Le agendamos?</p></div></div></div><div class="frow"><div class="fn" style="background:#F59E0B">3</div><div class="fbody"><span class="fic">⏰</span><div><h4>Día 5</h4><p>Segundo recordatorio, con fotos de antes y después de un trabajo parecido.</p></div></div></div><div class="frow"><div class="fn" style="background:#F59E0B">4</div><div class="fbody"><span class="fic">⏰</span><div><h4>Día 10</h4><p>Último: ¿la dejamos pendiente para más adelante?</p></div></div></div><div class="frow"><div class="fn" style="background:#F59E0B">5</div><div class="fbody"><span class="fic">🔔</span><div><h4>Aviso a usted</h4><p>Si una cotización grande no tiene respuesta, le llega el aviso para llamar en persona.</p></div></div></div><div class="fpie">Si el cliente contesta o acepta en cualquier momento, el seguimiento se detiene solo.</div></div><div class="tars" style="grid-template-columns:repeat(2,1fr)"><div class="tar"><span class="tic">✅</span><h4>Acepta con un toque</h4><p>Al aceptar, el trabajo se agenda y su equipo lo ve en su ruta. Sin volver a llamar.</p></div><div class="tar"><span class="tic">⏸️</span><h4>Sabe cuándo callarse</h4><p>Si el cliente contesta, agenda o dice que no, el sistema deja de escribirle. Siempre puede darse de baja.</p></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 9 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f2-recibos">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#F59E0B">Fase 2 · Cotizaciones, recibos y cobro</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#F59E0B">Fase 2 · Cotizaciones, recibos y cobro · 2 de 3</div>
+<h2>Trabajo terminado, <span style="color:#F59E0B">recibo en segundos.</span></h2><p class="lead">Cuando su equipo marca el trabajo como terminado, el recibo sale solo, con link para pagar. Se acabaron los papeles perdidos.</p></div><div class="flujo"><div class="btit">Del trabajo terminado al pago</div><div class="frow"><div class="fn" style="background:#F59E0B">1</div><div class="fbody"><span class="fic">✅</span><div><h4>Terminado</h4><p>Su equipo lo marca desde el celular, con las fotos de después.</p></div></div></div><div class="frow"><div class="fn" style="background:#F59E0B">2</div><div class="fbody"><span class="fic">🧾</span><div><h4>Sale el recibo</h4><p>Con su logo, el servicio, la dirección y el monto, por texto o correo.</p></div></div></div><div class="frow"><div class="fn" style="background:#F59E0B">3</div><div class="fbody"><span class="fic">🔗</span><div><h4>Paga con link</h4><p>Tarjeta desde el celular, con la cuenta de cobro de su negocio (Square o Stripe).</p></div></div></div><div class="frow"><div class="fn" style="background:#F59E0B">4</div><div class="fbody"><span class="fic">🔔</span><div><h4>Aviso de pago</h4><p>A usted le llega el aviso cuando el cliente paga.</p></div></div></div></div><div class="tars" style="grid-template-columns:repeat(3,1fr)"><div class="tar"><span class="tic">🏠</span><h4>Recibo para casas</h4><p>Formato para el cliente residencial, claro y corto.</p></div><div class="tar"><span class="tic">🤝</span><h4>Recibo para negocios</h4><p>Formato comercial para locales y oficinas, con número de cuenta y datos de facturación.</p></div><div class="tar"><span class="tic">⏰</span><h4>Recordatorio de cobro</h4><p>Si el pago no llega en los días que usted decida, el cliente recibe un recordatorio amable.</p></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 10 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f2-cierre">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#F59E0B">Fase 2 · Cotizaciones, recibos y cobro</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#F59E0B">Fase 2 · Cotizaciones, recibos y cobro · 3 de 3</div>
+<h2>Fase 2, <span style="color:#F59E0B">lo que incluye.</span></h2><p class="lead">Se conecta a las llamadas y las citas que deja la Fase 1.</p></div><div class="cierre"><div class="cinc"><div class="btit">Lo que incluye</div><ul><li>Cotización con su logo y botón para aceptar</li><li>Seguimiento automático a los 2, 5 y 10 días</li><li>Aviso a usted cuando una cotización grande se enfría</li><li>Recibo automático al terminar, formato casa y formato negocio</li><li>Pago con link desde el celular (Square o Stripe)</li><li>Recordatorio de cobro y aviso de pago</li></ul></div>
+<div class="cprecio" style="--c:#F59E0B"><div class="cpl">Inversión de la fase</div>
+<div class="cpp">$2,000</div><div class="cps">pago único · 50% al iniciar · 50% al terminar</div>
+<div class="cpt"><b>Tiempo:</b> 2 a 3 semanas. Se arma cuando la Fase 1 ya está funcionando.</div>
+<div class="cdec"><span class="box"></span>Sí, la quiero<span class="box"></span>Por ahora no</div></div></div><div class="notas"><div class="btit">Notas de esta fase</div><div class="ncols">
+<div class="ncol"><div class="nq"><span class="sg">+</span>¿Qué le gustaría agregar a esta fase?</div><div class="rule" style="min-height:96px"></div></div>
+<div class="ncol"><div class="nq"><span class="sg">−</span>¿Qué le gustaría quitar?</div><div class="rule" style="min-height:96px"></div></div></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 11 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f3-campo">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#10B981">Fase 3 · Equipo en campo</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#10B981">Fase 3 · Equipo en campo · 1 de 2</div>
+<h2>Cada trabajo <span style="color:#10B981">con fotos de antes y después.</span></h2><p class="lead">Su equipo ve su ruta del día en el celular y deja cada trabajo documentado. Las fotos sirven para el cliente, para cualquier reclamo y para su publicidad.</p></div><div class="flujo"><div class="btit">Un día de trabajo</div><div class="frow"><div class="fn" style="background:#10B981">1</div><div class="fbody"><span class="fic">🗺️</span><div><h4>La ruta del día</h4><p>Cada persona ve sus trabajos en orden, con dirección y notas.</p></div></div></div><div class="frow"><div class="fn" style="background:#10B981">2</div><div class="fbody"><span class="fic">📍</span><div><h4>Vamos en camino</h4><p>Con un toque, al cliente le llega el aviso de que ya van para allá.</p></div></div></div><div class="frow"><div class="fn" style="background:#10B981">3</div><div class="fbody"><span class="fic">📸</span><div><h4>Antes y después</h4><p>Fotos desde el celular. Se guardan con fecha en el trabajo correcto.</p></div></div></div><div class="frow"><div class="fn" style="background:#10B981">4</div><div class="fbody"><span class="fic">✅</span><div><h4>Terminado</h4><p>Al marcarlo, sale el recibo (Fase 2) y la petición de reseña (Fase 4).</p></div></div></div><div class="frow"><div class="fn" style="background:#10B981">5</div><div class="fbody"><span class="fic">👤</span><div><h4>Usted lo ve</h4><p>Todos los trabajos del día en una pantalla, con la última foto de cada uno.</p></div></div></div></div><div class="tars" style="grid-template-columns:repeat(3,1fr)"><div class="tar"><span class="tic">🧽</span><h4>Perfil de cada persona</h4><p>Sus trabajos, sus fotos y sus notas. No registra horas ni ubicación: solo el trabajo.</p></div><div class="tar"><span class="tic">🛡️</span><h4>Protección ante reclamos</h4><p>Si un cliente dice que algo no se limpió o se dañó, las fotos con fecha lo muestran.</p></div><div class="tar"><span class="tic">🗂️</span><h4>Archivo por cliente</h4><p>Cada casa con su historial de trabajos y fotos, con respaldo automático a un Drive de su compañía.</p></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 12 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f3-cierre">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#10B981">Fase 3 · Equipo en campo</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#10B981">Fase 3 · Equipo en campo · 2 de 2</div>
+<h2>Fase 3, <span style="color:#10B981">lo que incluye.</span></h2><p class="lead">Lleva el sistema de la oficina al campo: lo que pasa en cada casa queda escrito y con foto.</p></div><div class="cierre"><div class="cinc"><div class="btit">Lo que incluye</div><ul><li>Ruta del día en el celular de cada persona</li><li>Aviso &quot;vamos en camino&quot; al cliente</li><li>Fotos de antes y después guardadas por trabajo</li><li>Botón de terminado que dispara recibo y reseña</li><li>Pantalla del día para usted</li><li>Archivo por cliente con respaldo automático a un Drive de su compañía</li></ul></div>
+<div class="cprecio" style="--c:#10B981"><div class="cpl">Inversión de la fase</div>
+<div class="cpp">$2,500</div><div class="cps">pago único · 50% al iniciar · 50% al terminar</div>
+<div class="cpt"><b>Tiempo:</b> 2 a 3 semanas. Se arma cuando la Fase 1 ya está funcionando.</div>
+<div class="cdec"><span class="box"></span>Sí, la quiero<span class="box"></span>Por ahora no</div></div></div><div class="notas"><div class="btit">Notas de esta fase</div><div class="ncols">
+<div class="ncol"><div class="nq"><span class="sg">+</span>¿Qué le gustaría agregar a esta fase?</div><div class="rule" style="min-height:96px"></div></div>
+<div class="ncol"><div class="nq"><span class="sg">−</span>¿Qué le gustaría quitar?</div><div class="rule" style="min-height:96px"></div></div></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 13 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f4-regresan">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#A78BFA">Fase 4 · Clientes que regresan y reseñas</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#A78BFA">Fase 4 · Clientes que regresan y reseñas · 1 de 2</div>
+<h2>Cada trabajo terminado <span style="color:#A78BFA">trae el siguiente.</span></h2><p class="lead">Reseñas, recomendaciones y la siguiente limpieza: un cliente contento es la fuente de trabajo más barata que existe.</p></div><div class="flujo"><div class="btit">Después de terminar el trabajo</div><div class="frow"><div class="fn" style="background:#A78BFA">1</div><div class="fbody"><span class="fic">✅</span><div><h4>Trabajo terminado</h4><p>Su equipo lo marca desde el celular.</p></div></div></div><div class="frow"><div class="fn" style="background:#A78BFA">2</div><div class="fbody"><span class="fic">⭐</span><div><h4>Reseña en Google</h4><p>Agradecimiento con el link directo para dejar reseña en su perfil de Google.</p></div></div></div><div class="frow"><div class="fn" style="background:#A78BFA">3</div><div class="fbody"><span class="fic">❤️</span><div><h4>Recomendación</h4><p>Se le invita a recomendarlo con un vecino o un familiar.</p></div></div></div><div class="frow"><div class="fn" style="background:#A78BFA">4</div><div class="fbody"><span class="fic">🔄</span><div><h4>Siguiente limpieza</h4><p>A los 6 o 12 meses, según el servicio, le llega el recordatorio con un botón para agendar.</p></div></div></div></div><div class="tars" style="grid-template-columns:repeat(3,1fr)"><div class="tar"><span class="tic">📊</span><h4>Reporte cada lunes</h4><p>Llamadas, citas, cotizaciones, trabajos terminados, cobrado y pendiente, y quién de su equipo hizo qué.</p></div><div class="tar"><span class="tic">📋</span><h4>¿Cómo nos conoció?</h4><p>Al cliente nuevo se le pregunta una sola vez. Así se sabe qué trae trabajo: recomendación, Google o anuncios.</p></div><div class="tar"><span class="tic">🛡️</span><h4>Reseñas sin riesgo</h4><p>La petición le llega a todos los clientes, sin filtrar ni regalar nada a cambio, como pide Google.</p></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 14 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="f4-cierre">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="fchip" style="--c:#A78BFA">Fase 4 · Clientes que regresan y reseñas</span><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#A78BFA">Fase 4 · Clientes que regresan y reseñas · 2 de 2</div>
+<h2>Fase 4, <span style="color:#A78BFA">lo que incluye.</span></h2><p class="lead">Usa los trabajos terminados de las fases anteriores para traer reseñas y trabajo repetido, sin salir a buscarlo.</p></div><div class="cierre"><div class="cinc"><div class="btit">Lo que incluye</div><ul><li>Petición de reseña en Google al terminar cada trabajo</li><li>Invitación a recomendar con vecinos y familiares</li><li>Recordatorio de la siguiente limpieza a los 6 o 12 meses, con botón para agendar</li><li>Reporte de cada lunes</li><li>Encuesta &quot;¿cómo nos conoció?&quot;</li></ul></div>
+<div class="cprecio" style="--c:#A78BFA"><div class="cpl">Inversión de la fase</div>
+<div class="cpp">$1,500</div><div class="cps">pago único · 50% al iniciar · 50% al terminar</div>
+<div class="cpt"><b>Tiempo:</b> 1 a 2 semanas. Se arma cuando la Fase 1 ya está funcionando.</div>
+<div class="cdec"><span class="box"></span>Sí, la quiero<span class="box"></span>Por ahora no</div></div></div><div class="notas"><div class="btit">Notas de esta fase</div><div class="ncols">
+<div class="ncol"><div class="nq"><span class="sg">+</span>¿Qué le gustaría agregar a esta fase?</div><div class="rule" style="min-height:96px"></div></div>
+<div class="ncol"><div class="nq"><span class="sg">−</span>¿Qué le gustaría quitar?</div><div class="rule" style="min-height:96px"></div></div></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 15 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="inversion">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#F59E0B">Inversión</div>
+<h2>Usted elige, <span style="color:#F59E0B">fase por fase.</span></h2><p class="lead">Cada fase se contrata aparte, con contrato firmado: 50% al iniciar y 50% al terminar. Se empieza por la Fase 1 y las demás se deciden después.</p></div><div class="inv"><div class="btit">Por fase · pago único</div><div class="ifila" style="--c:#00C6FF"><div class="ibar"></div><div class="itx"><h4>Fase 1 · Llamadas y oficina conectada</h4>
+<p>Número, grabación, resúmenes, asistente, 4 cuentas, aviso de lead, portal de dirección y confirmaciones.</p></div><div class="ipr">$4,000<small>pago único</small></div></div><div class="ifila" style="--c:#F59E0B"><div class="ibar"></div><div class="itx"><h4>Fase 2 · Cotizaciones, recibos y cobro</h4>
+<p>Cotización con seguimiento, recibos automáticos, pago con link y recordatorio de cobro.</p></div><div class="ipr">$2,000<small>pago único</small></div></div><div class="ifila" style="--c:#10B981"><div class="ibar"></div><div class="itx"><h4>Fase 3 · Equipo en campo</h4>
+<p>Ruta del día, aviso de camino, fotos de antes y después, archivo por cliente con respaldo.</p></div><div class="ipr">$2,500<small>pago único</small></div></div><div class="ifila" style="--c:#A78BFA"><div class="ibar"></div><div class="itx"><h4>Fase 4 · Clientes que regresan y reseñas</h4>
+<p>Reseñas en Google, recomendaciones, siguiente limpieza y reporte del lunes.</p></div><div class="ipr">$1,500<small>pago único</small></div></div>
+<div class="btit" style="margin-top:10px">Mensualidad · elija una</div><div class="imeses"><div class="imes"><div class="itx"><h4>Mensualidad con asistente automático</h4><p>Grabación, transcripción y resúmenes, asistente cuando nadie contesta, portales, reportes, soporte y una mejora chica al mes.</p></div>
+<div class="ipr m">$750<small>/mes</small></div></div><div class="imes"><div class="itx"><h4>Mensualidad sin asistente</h4><p>Todo lo anterior, sin el asistente automático.</p></div>
+<div class="ipr m">$550<small>/mes</small></div></div></div>
+<ul class="inotas"><li>La mensualidad no sube con las Fases 2, 3 y 4.</li><li>Incluye un volumen normal de llamadas, textos y minutos del asistente. Se revisa con usted al primer mes; si el volumen sube mucho, el excedente se cobra al costo, sin ganancia.</li><li>Su número y su información son suyos. Si un día se va, se lleva el número y una copia de sus datos.</li><li>Todo trabajo inicia con contrato firmado.</li></ul></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 16 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="mejoras">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#F59E0B">Su lista de mejoras</div>
+<h2>¿Qué más <span style="color:#F59E0B">le gustaría automatizar?</span></h2><p class="lead">Cada mes incluye una mejora chica. Aquí van algunas ideas; anote las suyas y las vamos sumando.</p></div><div class="tars" style="grid-template-columns:repeat(2,1fr)"><div class="tar"><span class="tic">🔄</span><h4>Planes de mantenimiento</h4><p>Clientes con plan fijo: limpieza cada 3, 6 o 12 meses, con visita agendada y cobro automático.</p></div><div class="tar"><span class="tic">🤝</span><h4>Cuentas comerciales</h4><p>Locales y oficinas con limpieza mensual y reporte con fotos para el dueño del negocio.</p></div><div class="tar"><span class="tic">🌐</span><h4>Página para pedir cotización</h4><p>Cuando usted decida tener website, las cotizaciones entran directo a este mismo sistema.</p></div><div class="tar"><span class="tic">🌧️</span><h4>Avisos por temporada</h4><p>Antes de la temporada de lluvias o de polen, aviso a clientes anteriores para agendar a tiempo.</p></div></div>
+<div class="libre"><div class="nq"><span class="sg">+</span>Sus ideas</div><div class="rule" style="min-height:144px"></div></div><div class="ctaf"><div><h2>Cualquier duda, aquí estamos.</h2><p>Tony maneja cada cuenta directamente.</p></div>
+<div class="ctacts"><div class="cc"><div class="cci">👤</div><span>José Antonio Torres</span></div>
+<div class="cc"><div class="cci">📞</div><span>(209) 850-5872</span></div>
+<div class="cc"><div class="cci">✉</div><span>adsynciaagency@gmail.com</span></div></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 17 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="reunion-preguntas-1">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#F59E0B">Para su presupuesto final · 1 de 2</div>
+<h2>Unas preguntas <span style="color:#F59E0B">para su equipo.</span></h2><p class="lead">Con sus respuestas ajustamos el presupuesto final a la medida de su compañía. En cada fase marque si la necesita.</p></div><div class="pgr" style="--c:#E2E8F0"><div class="pgh"><span class="pgt"><span class="">👥</span> Su equipo</span></div><div class="pq"><span>¿Quiénes son las 4 personas que van a usar el sistema y qué hace cada una?</span><div class="ln"></div></div><div class="pq"><span>¿Quién contesta las llamadas hoy, y desde qué teléfono?</span><div class="ln"></div></div><div class="pq"><span>¿Quién será el contacto para armar el sistema?</span><div class="ln"></div></div></div><div class="pgr" style="--c:#00C6FF"><div class="pgh"><span class="pgt">Fase 1 · Llamadas y oficina conectada</span><div class="pdec">¿La necesita? <span class="box"></span>Sí<span class="box"></span>No<span class="box"></span>Tal vez</div></div><div class="pq"><span>¿Cuántas llamadas entran en un día normal, y en temporada alta?</span><div class="ln"></div></div><div class="pq"><span>Su línea principal: ¿es fija o celular, y a nombre de quién está?</span><div class="ln"></div></div><div class="pq"><span>¿Usan algún calendario o app para la agenda?</span><div class="ln"></div></div></div><div class="pgr" style="--c:#F59E0B"><div class="pgh"><span class="pgt">Fase 2 · Cotizaciones, recibos y cobro</span><div class="pdec">¿La necesita? <span class="box"></span>Sí<span class="box"></span>No<span class="box"></span>Tal vez</div></div><div class="pq"><span>¿Cuántas cotizaciones manda en una semana normal?</span><div class="ln"></div></div><div class="pq"><span>¿Cómo cobra hoy: efectivo, Zelle, tarjeta o cheque?</span><div class="ln"></div></div><div class="pq"><span>¿Tiene cuenta de Square o Stripe?</span><div class="ln"></div></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 18 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="reunion-preguntas-2">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#F59E0B">Para su presupuesto final · 2 de 2</div>
+<h2>Trabajos, clientes <span style="color:#F59E0B">y programas.</span></h2><p class="lead">Lo que nos ayuda a calcular cuántas cuentas, trabajos y conexiones lleva su sistema.</p></div><div class="pgr" style="--c:#10B981"><div class="pgh"><span class="pgt">Fase 3 · Equipo en campo</span><div class="pdec">¿La necesita? <span class="box"></span>Sí<span class="box"></span>No<span class="box"></span>Tal vez</div></div><div class="pq"><span>¿Cuántos trabajos hacen en un día normal?</span><div class="ln"></div></div><div class="pq"><span>¿Cuántas personas salen a campo y en cuántas camionetas?</span><div class="ln"></div></div><div class="pq"><span>¿Cuánto tiempo quiere guardar las fotos de cada trabajo?</span><div class="ln"></div></div></div><div class="pgr" style="--c:#A78BFA"><div class="pgh"><span class="pgt">Fase 4 · Clientes que regresan y reseñas</span><div class="pdec">¿La necesita? <span class="box"></span>Sí<span class="box"></span>No<span class="box"></span>Tal vez</div></div><div class="pq"><span>¿Cada cuánto le conviene que regrese un cliente, según el servicio?</span><div class="ln"></div></div><div class="pq"><span>¿Tiene clientes comerciales con limpieza fija?</span><div class="ln"></div></div></div><div class="pgr" style="--c:#E2E8F0"><div class="pgh"><span class="pgt"><span class="">🖥️</span> Programas que ya usa</span></div><div class="pq"><span>¿Ya tiene perfil de Google Business? ¿Quién lo maneja?</span><div class="ln"></div></div><div class="pq"><span>¿Con qué programa factura o lleva la contabilidad?</span><div class="ln"></div></div><div class="pq"><span>¿Usan WhatsApp Business o WhatsApp normal?</span><div class="ln"></div></div></div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 19 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<div class="page" id="reunion-notas">
+<div class="ph"><div class="adlogo">AdSync<span>AI Agency</span></div><div class="phr"><span class="ph-badge">Propuesta por fases</span></div></div>
+<div class="pb"><div class="pbi"><div class="enc"><div class="ey" style="color:#F59E0B">Notas de su equipo</div>
+<h2>Lo que su equipo <span style="color:#F59E0B">quiere sumar.</span></h2><p class="lead">Anote aquí lo que quieran agregar, quitar o personalizar en cualquier fase. Es su sistema: se arma a la medida de cómo trabajan.</p></div><div class="libreta"><div class="lcol"><div class="nq"><span class="sg">+</span>Agregar</div><div class="rule"></div></div><div class="lcol"><div class="nq"><span class="sg">−</span>Quitar</div><div class="rule"></div></div><div class="lcol"><div class="nq"><span class="sg">✍️</span>Personalizar</div><div class="rule"></div></div></div><div class="fpie">Cuando nos regrese estas hojas con sus notas, le mandamos el presupuesto final.</div></div></div>
+<div class="pf"><span>Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026</span><span>Pág. 20 / 20 · adsynciaagency@gmail.com</span></div>
+</div>
+<script>
+// Agranda un poco las hojas que quedan con espacio libre (sin pasarse de la hoja).
+function fit(){
+  document.querySelectorAll('.page:not(.cover):not(#inversion)').forEach(function(p){
+    var pbi=p.querySelector('.pbi');
+    if(pbi.querySelector('.rule,.pgr')) return;
+    var z=parseFloat(getComputedStyle(pbi).zoom)||1;
+    while(z<1.56){
+      pbi.style.zoom=(z+0.02).toFixed(2);
+      if(pbi.scrollHeight>pbi.clientHeight+1){pbi.style.zoom=z.toFixed(2);break;}
+      z+=0.02;
+    }
+  });
+  window.__fitted=true;
+}
+document.fonts.ready.then(fit);
+</script>
+</body></html>
