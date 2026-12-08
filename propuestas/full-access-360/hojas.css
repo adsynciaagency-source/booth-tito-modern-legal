@@ -201,3 +201,35 @@ strong{color:var(--white);}
 .cdec{font-size:9.5px;white-space:nowrap;gap:4px;}
 .cdec .box{margin-left:10px;}
 .pbi > *:not(.notas):not(.libre):not(.libreta):not(.pgr){flex-shrink:0;}
+
+/* valor */
+.valor{background:var(--bg2);border:1px solid var(--bd2);border-radius:12px;padding:14px 16px;}
+.valor table{width:100%;border-collapse:collapse;}
+.valor th{font-size:8px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--gold);text-align:center;padding:4px 8px 8px;}
+.valor th:first-child{text-align:left;}
+.valor td{font-size:11px;color:var(--m2);padding:8px;border-top:1px solid var(--bd);}
+.vej{text-align:center;font-weight:800;color:var(--white);width:90px;}
+.vsu{width:120px;border-bottom:1px solid rgba(255,255,255,.25);text-align:left;color:var(--m1);}
+.vrow.res td{color:var(--white);font-weight:700;background:rgba(16,185,129,.07);}
+.vrow.res .vej{color:var(--green);font-size:14px;}
+.vrow.res td:first-child{border-left:3px solid var(--green);}
+.vpie{font-size:9px;color:var(--m1);font-style:italic;margin-top:9px;}
+/* problema → solución */
+.rsvs{display:flex;flex-direction:column;gap:8px;}
+.rsv{display:grid;grid-template-columns:52px 1fr 14px 1fr 14px 1fr;align-items:stretch;gap:6px;background:var(--bg2);border:1px solid var(--bd);border-left:4px solid var(--c);border-radius:10px;padding:10px 12px;}
+.rsf{font-size:10px;font-weight:900;color:var(--c);align-self:center;line-height:1.1;}
+.rsc{border-radius:7px;padding:7px 9px;}
+.rsc.cp{background:rgba(239,68,68,.08);}
+.rsc.cs{background:color-mix(in srgb,var(--c) 9%,transparent);}
+.rsc.cr{background:rgba(16,185,129,.1);}
+.rsl{display:block;font-size:7.5px;font-weight:800;letter-spacing:1.1px;text-transform:uppercase;margin-bottom:3px;}
+.cp .rsl{color:#F87171;}.cs .rsl{color:var(--c);}.cr .rsl{color:var(--green);}
+.rsc p{font-size:9.8px;line-height:1.42;}
+.cr p{color:var(--white);font-weight:600;}
+.rsa{align-self:center;color:var(--m1);font-size:12px;text-align:center;}
+/* lo que gana */
+.gana{background:linear-gradient(90deg,rgba(16,185,129,.14),rgba(16,185,129,.04));border:1px solid rgba(16,185,129,.4);border-radius:11px;padding:11px 15px;}
+.gtit{font-size:8.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--green);margin-bottom:6px;}
+.gana ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.gana li{font-size:10.8px;font-weight:700;line-height:1.35;display:flex;gap:6px;}
+.gana li::before{content:"★";color:var(--green);flex-shrink:0;}

@@ -75,8 +75,9 @@ def b_encabezado(b, p):
 
 
 def b_nota(b, p):
-    c = color(p["fase"]) if b.get("tono") == "fase" else "#F59E0B"
-    icon = "💡" if b.get("tono") == "fase" else "⚠️"
+    tono = b.get("tono")
+    c = {"fase": color(p["fase"]), "resuelve": "#10B981"}.get(tono, "#F59E0B")
+    icon = {"fase": "💡", "resuelve": "🎯"}.get(tono, "⚠️")
     return f'<div class="no" style="border-color:{c}"><span class="ni">{icon}</span><p>{md(b["texto"])}</p></div>'
 
 
@@ -235,6 +236,33 @@ def b_libreta(b, p):
     return f'<div class="libreta">{"".join(cols)}</div>{pie}'
 
 
+def b_valor(b, p):
+    head = "".join(f"<th>{e(c)}</th>" for c in b["columnas"])
+    rows = []
+    for i, f in enumerate(b["filas"]):
+        res = " res" if len(f) > 3 and f[3] == "resultado" else ""
+        rows.append(f'<tr class="vrow{res}"><td>{e(f[0])}</td><td class="vej">{e(f[1])}</td><td class="vsu">{e(f[2])}</td></tr>')
+    pie = f'<div class="vpie">{md(b["pie"])}</div>' if b.get("pie") else ""
+    return f'''<div class="valor"><div class="btit">{e(b["titulo"])}</div><table><thead><tr>{head}</tr></thead>
+<tbody>{"".join(rows)}</tbody></table>{pie}</div>'''
+
+
+def b_resuelve(b, p):
+    rows = []
+    for f in b["filas"]:
+        c = color(f["fase"])
+        rows.append(f'''<div class="rsv" style="--c:{c}"><div class="rsf">{e(UI["fase_corto"][f["fase"]])}</div>
+<div class="rsc cp"><span class="rsl">El problema</span><p>{md(f["problema"])}</p></div><div class="rsa">→</div>
+<div class="rsc cs"><span class="rsl">Cómo se resuelve</span><p>{md(f["solucion"])}</p></div><div class="rsa">→</div>
+<div class="rsc cr"><span class="rsl">Lo que usted ve</span><p>{md(f["resultado"])}</p></div></div>''')
+    return f'<div class="rsvs">{"".join(rows)}</div>'
+
+
+def b_gana(b, p):
+    lis = "".join(f"<li>{md(i)}</li>" for i in b["items"])
+    return f'<div class="gana"><div class="gtit">Lo que usted gana</div><ul>{lis}</ul></div>'
+
+
 BLOQUES = {k[2:]: v for k, v in globals().items() if k.startswith("b_")}
 
 
@@ -266,6 +294,7 @@ function fit(){{
     var pbi=p.querySelector('.pbi');
     if(pbi.querySelector('.rule,.pgr')) return;
     var z=parseFloat(getComputedStyle(pbi).zoom)||1;
+    while(pbi.scrollHeight>pbi.clientHeight+1 && z>1.0){{ z-=0.02; pbi.style.zoom=z.toFixed(2); }}
     while(z<1.56){{
       pbi.style.zoom=(z+0.02).toFixed(2);
       if(pbi.scrollHeight>pbi.clientHeight+1){{pbi.style.zoom=z.toFixed(2);break;}}
