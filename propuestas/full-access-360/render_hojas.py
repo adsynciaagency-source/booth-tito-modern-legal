@@ -88,8 +88,19 @@ def b_nota(b, p):
 
 
 def b_stats(b, p):
-    its = "".join(f'<div class="stat"><b>{e(a)}</b><span>{e(t)}</span></div>' for a, t in b["items"])
-    return f'<div class="stats">{its}</div>'
+    its = "".join(f'<div class="stat"><b>{e(a)}</b><span>{md(t)}</span></div>' for a, t in b["items"])
+    fuente = f'<div class="fuente">{e(b["fuente"])}</div>' if b.get("fuente") else ""
+    return f'<div class="stats">{its}</div>{fuente}'
+
+
+def b_tablero(b, p):
+    gs = []
+    for g in b["grupos"]:
+        k = "".join(f'<div><b>{e(v)}</b><span>{e(lbl)}</span></div>' for lbl, v in g["items"])
+        gs.append(f'<div class="tg" style="--c:{color(g["fase"])}"><h5>{e(g["titulo"])}<small>{e(UI["fase_corto"][g["fase"]])}</small></h5><div class="tk">{k}</div></div>')
+    pie = f'<div class="mpie">{md(b["pie"])}</div>' if b.get("pie") else ""
+    return f'''<div class="maq"><div class="mtop"><span class="mdots"><i></i><i></i><i></i></span><span class="mtit">{e(b["titulo"])}</span>
+<span class="mej">{e(UI["ejemplo"])}</span></div><div class="tgr">{"".join(gs)}</div>{pie}</div>'''
 
 
 def b_problemas(b, p):
@@ -143,7 +154,8 @@ def b_flujo(b, p):
 
 def b_tarjetas(b, p):
     its = "".join(f'<div class="tar">{ic(i["icono"], "tic")}<h4>{e(i["titulo"])}</h4><p>{md(i["texto"])}</p></div>' for i in b["items"])
-    return f'<div class="tars" style="grid-template-columns:repeat({b.get("cols", 3)},1fr)">{its}</div>'
+    fuente = f'<div class="fuente">{e(b["fuente"])}</div>' if b.get("fuente") else ""
+    return f'<div class="tars" style="grid-template-columns:repeat({b.get("cols", 3)},1fr)">{its}</div>{fuente}'
 
 
 def b_ramas(b, p):
@@ -171,6 +183,8 @@ def b_maqueta(b, p):
             else:
                 tds.append(f"<td>{e(v)}</td>")
         rows.append("<tr>" + "".join(tds) + "</tr>")
+    if b.get("total"):
+        rows.append('<tr class="tot">' + "".join(f"<td>{e(v)}</td>" for v in b["total"]) + "</tr>")
     pie = f'<div class="mpie">{md(b["pie"])}</div>' if b.get("pie") else ""
     return f'''<div class="maq"><div class="mtop"><span class="mdots"><i></i><i></i><i></i></span><span class="mtit">{e(b["titulo"])}</span>
 <span class="mej">{e(UI["ejemplo"])}</span></div><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table>{pie}</div>'''

@@ -253,3 +253,20 @@ strong{color:var(--white);}
 .escen li::before{content:"✓";position:absolute;left:0;color:var(--c);font-weight:900;}
 .esbig{font-size:28px;line-height:1;}
 .hchip:last-child:nth-child(odd){grid-column:1/-1;}
+
+/* v5: tablero y fila de total */
+.tgr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px;}
+.tg{background:#fff;border:1px solid #E2E8F0;border-top:3px solid var(--c);border-radius:8px;padding:8px 10px 10px;}
+.tg h5{display:flex;justify-content:space-between;align-items:baseline;font-size:10.5px;font-weight:800;color:#0F172A;margin-bottom:7px;}
+.tg h5 small{font-size:7.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#64748B;}
+.tk{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.tk div{background:#F1F5F9;border-radius:6px;padding:7px 8px;}
+.tk b{display:block;font-size:17px;font-weight:900;line-height:1.1;color:#0F172A;}
+.tk span{display:block;font-size:8.5px;line-height:1.3;color:#475569;margin-top:3px;}
+.maq tr.tot td{background:#F1F5F9;font-weight:800;border-top:2px solid #CBD5E1;}
+.stat span{display:block;line-height:1.35;margin-top:3px;}
+.tgr{grid-template-columns:repeat(3,minmax(0,1fr));}
+.tk{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;}
+.tk div{padding:6px 7px;min-width:0;}
+.tk b{font-size:15px;letter-spacing:-.3px;}
+.tg{padding:8px 8px 9px;min-width:0;}

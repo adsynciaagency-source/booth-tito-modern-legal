@@ -24,12 +24,11 @@ CLIENTE_INICIALES = "FA"
 PIE = "Full Access 360 Exterior Cleaning — Sistema por fases · Diciembre 2026"
 FASE_COLOR = {0: "#C0602E", 1: "#2F7E99", 2: "#B5852F", 3: "#45803F", 4: "#C0602E", 5: "#7B5294"}
 FASE_LUZ = {1: "#5BC6E0", 2: "#E7B556", 3: "#86C978", 4: "#EE8A55", 5: "#C59BE3"}
-FASE_SOLO = {1: "Agenda central", 2: "Agente y seguimiento de llamadas", 3: "Servicios mensuales y anuales",
-             4: "Seguimiento de Gmail y mensajes", 5: "Campo, cobro y reseñas"}
-FASE_ICONOS = {1: ["calendar", "users", "user", "bell", "map", "rain"],
-               2: ["phone-in", "bot", "mic", "doc", "clipboard", "bell"],
-               3: ["repeat", "bell", "check", "calendar-plus", "map", "chart"],
-               4: ["mail", "doc", "user", "bell", "message", "shield"],
+FASE_SOLO = C.FASE_SOLO
+FASE_ICONOS = {1: ["calendar", "users", "bell", "map", "rain", "message"],
+               2: ["repeat", "user", "bell", "check", "calendar-plus", "chart"],
+               3: ["house", "mail", "repeat", "globe", "pen", "chart"],
+               4: ["phone-in", "bot", "mic", "doc", "clipboard", "bell"],
                5: ["map-pin", "camera", "file-plus", "star", "shield", "chart"]}
 
 _I = {
@@ -132,7 +131,8 @@ def r_valor(b, s):
         res = ' class="res"' if len(f) > 3 and f[3] == "resultado" else ""
         su = f'<span>{e(f[2])}</span>' if f[2] else "<span></span>"
         rows.append(f'<tr{res}><td>{e(f[0])}</td><td class="ej">{e(f[1])}</td><td class="su">{su}</td></tr>')
-    return (f'<div class="valor"><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
+    tit = f'<div class="bt">{e(b["titulo"])}</div>' if b.get("titulo") else ""
+    return (f'<div class="valor">{tit}<table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table>'
             f'<div class="vpie">{md(b["pie"])}</div></div>')
 
 
@@ -202,7 +202,25 @@ def r_flujo(b, s):
 def r_tarjetas(b, s):
     n = b.get("cols", 3)
     its = "".join(f'<div class="card top">{ico(i["icono"])}<h4>{e(i["titulo"])}</h4><p>{md(i["texto"])}</p></div>' for i in b["items"])
-    return f'<div class="grid" style="grid-template-columns:repeat({n},1fr)">{its}</div>'
+    f = f'<div class="fuente">{e(b["fuente"])}</div>' if b.get("fuente") else ""
+    return f'<div class="grid" style="grid-template-columns:repeat({n},1fr)">{its}</div>{f}'
+
+
+def r_stats(b, s):
+    cs = ["#2F7E99", "#B5852F", "#45803F", "#C0602E"]
+    its = "".join(f'<div class="stat" style="--c:{cs[k % 4]}"><b>{e(a)}</b><span>{md(x)}</span></div>' for k, (a, x) in enumerate(b["items"]))
+    f = f'<div class="fuente">{e(b["fuente"])}</div>' if b.get("fuente") else ""
+    return f'<div><div class="stats">{its}</div>{f}</div>'
+
+
+def r_tablero(b, s):
+    gs = []
+    for g in b["grupos"]:
+        k = "".join(f'<div><b>{e(v)}</b><span>{e(lbl)}</span></div>' for lbl, v in g["items"])
+        gs.append(f'<div class="tg" style="--c:{col(g["fase"])}"><h5><span>{e(g["titulo"])}</span><small>Fase {g["fase"]}</small></h5><div class="tk">{k}</div></div>')
+    pie = f'<div class="mpie">{md(b["pie"])}</div>' if b.get("pie") else ""
+    return f'''<div class="maq tab"><div class="mtop"><span class="mdots"><i></i><i></i><i></i></span><span class="mtit">{e(b["titulo"])}</span>
+<span class="mej">{e(UI["ejemplo"])}</span></div><div class="tgr">{"".join(gs)}</div>{pie}</div>'''
 
 
 def r_maqueta(b, s):
@@ -217,6 +235,8 @@ def r_maqueta(b, s):
             else:
                 tds.append(f"<td>{e(v)}</td>")
         rows.append("<tr>" + "".join(tds) + "</tr>")
+    if b.get("total"):
+        rows.append('<tr class="tot">' + "".join(f"<td>{e(v)}</td>" for v in b["total"]) + "</tr>")
     pie = f'<div class="mpie">{md(b["pie"])}</div>' if b.get("pie") else ""
     return f'''<div class="maq"><div class="mtop"><span class="mdots"><i></i><i></i><i></i></span><span class="mtit">{e(b["titulo"])}</span>
 <span class="mej">{e(UI["ejemplo"])}</span></div><table><thead><tr>{head}</tr></thead><tbody>{"".join(rows)}</tbody></table>{pie}</div>'''
@@ -257,7 +277,7 @@ def r_cierre(b, s):
 def r_inv_fases(b, s):
     rows = "".join(f'''<div class="irow" style="--c:{col(f["fase"])}"><div class="n">{f["fase"]}</div>
 <div class="tx"><h4>{e(f["titulo"])}</h4><p>{md(f["desc"])}</p></div>
-<div class="pr">{blank_or(f["precio_clave"])}<small>{e(UI["pago_unico"]).upper()}</small></div>
+<div class="pr"><span class="pv">{blank_or(f["precio_clave"])}</span><small>{e(UI["pago_unico"]).upper()}</small></div>
 <div class="idec"><span><span class="box"></span>{e(UI["si"])}</span><span><span class="box"></span>{e(UI["no"])}</span></div></div>''' for f in b["filas"])
     return f'<div class="inv">{rows}</div>'
 
@@ -310,15 +330,15 @@ R = {k[2:]: v for k, v in globals().items() if k.startswith("r_")}
 
 # ───────────────────────── plan de diapositivas
 ENC_RECO = {"t": "encabezado", "kicker": "Cómo funciona todo junto", "titulo": "El camino de un cliente,",
-            "acento": "de la llamada a su siguiente servicio.",
+            "acento": "de la puerta de su casa a su siguiente servicio.",
             "lead": "Cada paso lo mueve el sistema. Usted solo ve que avanza."}
 INV = P["inversion"]["bloques"]
 ENC_INV2 = {"t": "encabezado", "kicker": "Inversión · mensualidad", "titulo": "Un solo pago al mes,",
-            "acento": "todo funcionando.", "lead": "Cubre el sistema completo, con las fases que usted vaya activando."}
+            "acento": "todo funcionando.", "lead": "Cubre el sistema completo para usted y 3 trabajadores, con las fases que usted vaya activando."}
 
 
 DIAG_BASE = {"t": "tarjetas", "cols": 3, "items": [
-    {"icono": "repeat", "titulo": "Clientes fijos", "texto": "Servicio mensual y anual: trabajo que se repite cada mes y cada año."},
+    {"icono": "repeat", "titulo": "Clientes con membresía", "texto": "Mantenimiento mensual y anual: trabajo que se repite todo el año."},
     {"icono": "map-pin", "titulo": "Lodi, Stockton y Galt", "texto": "Y las ciudades vecinas, con rutas que se pueden ordenar por zona."},
     {"icono": "users", "titulo": "Usted y 3 trabajadores", "texto": "Un equipo en campo todos los días que necesita saber a dónde ir."}]}
 
@@ -336,9 +356,11 @@ SLIDES = [
     S(0, B("diagnostico", 0, 1) + [DIAG_BASE]),
     S(0, B("diagnostico", 2, 3)),
     S(0, B("encontramos", 0, 1, 2)),
+    S(0, B("temporada", 0, 1, 2)),
     S(0, B("valor", 0, 1, 2)),
     S(0, B("esquema", 0, 1)),
     S(0, [ENC_RECO, B("esquema", 2)[0]]),
+    S(0, B("tablero", 0, 1, 2)),
     S(0, B("resuelve", 0, 1)),
     DIV(1),
     S(1, B("f1-agenda", 0, 1, 2)),
@@ -347,18 +369,20 @@ SLIDES = [
     S(1, B("f1-direccion", 0, 2, 3), sin_lead=True),
     S(1, B("f1-cierre", 0, 1, 2)),
     DIV(2),
-    S(2, B("f2-agente", 0, 2, 1)),
-    S(2, B("f2-agente", 0, 3), sin_lead=True),
-    S(2, B("f2-seguimiento", 0, 1)),
-    S(2, B("f2-seguimiento", 0, 2), sin_lead=True),
+    S(2, B("f2-clientes", 0, 1, 2)),
+    S(2, B("f2-membresias", 0, 1)),
+    S(2, B("f2-membresias", 0, 2), sin_lead=True),
     S(2, B("f2-cierre", 0, 1, 2)),
     DIV(3),
-    S(3, B("f3-planes", 0, 2, 1)),
-    S(3, B("f3-planes", 0, 3), sin_lead=True),
+    S(3, B("f3-captacion", 0, 2, 1)),
+    S(3, B("f3-seguimiento", 0, 1)),
+    S(3, B("f3-seguimiento", 0, 2), sin_lead=True),
     S(3, B("f3-cierre", 0, 1, 2)),
     DIV(4),
-    S(4, B("f4-gmail", 0, 2, 1)),
-    S(4, B("f4-gmail", 0, 3), sin_lead=True),
+    S(4, B("f4-agente", 0, 2, 1)),
+    S(4, B("f4-agente", 0, 3), sin_lead=True),
+    S(4, B("f4-seguimiento", 0, 1)),
+    S(4, B("f4-seguimiento", 0, 2), sin_lead=True),
     S(4, B("f4-cierre", 0, 1, 2)),
     DIV(5),
     S(5, B("f5-campo", 0, 2, 1)),
