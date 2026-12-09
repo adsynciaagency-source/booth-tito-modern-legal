@@ -1,4 +1,4 @@
-# Contenido del "Sistema por fases" para FULL ACCESS 360 EXTERIOR CLEANING — 8 dic 2026, Claude Code.
+# Contenido del "Sistema por fases" para FULL ACCESS 360 EXTERIOR CLEANING (dueño: Erik) — 8-9 dic 2026, Claude Code.
 # Base: sistema de Form & Function (Alberto) y formato del skill propuesta-automatizacion-fases (mismo modelo de bloques).
 # v3: el centro es la AGENDA y las fugas de tiempo. Usted + 3 trabajadores (4 cuentas). Servicios mensuales y anuales
 #     que se agendan solos, agente de llamadas, seguimiento de llamadas y seguimiento de Gmail. Esquema del sistema.
@@ -48,7 +48,7 @@ PAGINAS = [
    "kicker": "Propuesta de sistema · Diciembre 2026",
    "titulo": "El sistema", "acento": "Full Access 360.",
    "texto": "Una sola agenda para usted y sus trabajadores, donde cada llamada, mensaje y correo queda atendido, y cada cliente con servicio mensual o anual se agenda solo cuando le toca. Usted recupera su tiempo y el negocio puede crecer sin depender de su memoria.",
-   "para": "Preparado para **Full Access 360 Exterior Cleaning** · Lodi, Stockton, Galt y ciudades vecinas · Por José Antonio Torres, AdSync AI Agency",
+   "para": "Preparado para **Erik** · **Full Access 360 Exterior Cleaning** · Lodi, Stockton, Galt y ciudades vecinas · Por José Antonio Torres, AdSync AI Agency",
    "chips": [{"texto": "Fase 1 · Agenda central", "fase": 1},
              {"texto": "Fase 2 · Agente y seguimiento de llamadas", "fase": 2},
              {"texto": "Fase 3 · Servicios mensuales y anuales", "fase": 3},
