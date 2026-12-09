@@ -335,6 +335,7 @@ SLIDES = [
     dict(fase=0, tipo="portada"),
     S(0, B("diagnostico", 0, 1) + [DIAG_BASE]),
     S(0, B("diagnostico", 2, 3)),
+    S(0, B("encontramos", 0, 1, 2)),
     S(0, B("valor", 0, 1, 2)),
     S(0, B("esquema", 0, 1)),
     S(0, [ENC_RECO, B("esquema", 2)[0]]),

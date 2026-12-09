@@ -10,7 +10,8 @@
 # Los números de la hoja "valor" son un EJEMPLO con números redondos, marcado así; se llenan con los del cliente.
 # NUNCA mostrar un total sumado (regla de la agencia). Solo español por ahora.
 
-PRECIOS = {"f1": None, "f2": None, "f3": None, "f4": None, "f5": None, "mens": 750}
+# v4 (9 dic): Tony decide mostrar precios de lista por fase; él ofrece el descuento en persona.
+PRECIOS = {"f1": 3500, "f2": 3000, "f3": 2000, "f4": 1500, "f5": 2000, "mens": 750}
 
 UI = {
     "idioma": "es",
@@ -58,7 +59,7 @@ PAGINAS = [
 # ───────────────────────────── DIAGNÓSTICO
 {"id": "diagnostico", "fase": 0, "bloques": [
   {"t": "encabezado", "kicker": "Lo que vimos", "titulo": "Un negocio con clientes fijos", "acento": "y poco tiempo.",
-   "lead": "Limpieza exterior en Lodi, Stockton, Galt y las ciudades vecinas, con clientes de servicio mensual y anual. El trabajo está; lo que falta es tiempo."},
+   "lead": "Limpieza de paneles solares, lavado de techos y malla contra palomas en Lodi, Stockton, Galt y las ciudades vecinas, con clientes de servicio mensual y anual. El trabajo está; lo que falta es tiempo."},
   {"t": "nota", "tono": "fase", "texto": "**Lo que usted necesita:** una agenda que trabaje por usted. Que le diga a quién le toca servicio, quién de su equipo va, qué llamadas y correos faltan por contestar, sin que usted tenga que estar revisando todo."},
   {"t": "encabezado", "kicker": "Dónde se va el tiempo", "titulo": "Cuatro fugas", "acento": "de tiempo y de dinero.",
    "lead": "Hoy todo pasa por su cabeza y su teléfono. Mientras sea así, el negocio solo crece hasta donde le alcanza el día."},
@@ -68,6 +69,19 @@ PAGINAS = [
      {"n": "03", "titulo": "Llamadas, textos y correos sin seguimiento", "texto": "Entran por todos lados y nadie sabe cuál ya se contestó. Lo que no se contesta hoy, mañana se olvida."},
      {"n": "04", "titulo": "Todo depende de usted", "texto": "Usted es la agenda, el que contesta y el que se acuerda. No le queda tiempo para crecer."}],
    "fuente": "Lo que nos platicó sobre cómo trabaja hoy."},
+]},
+# ───────────────────────────── LO QUE ENCONTRAMOS (investigación en internet, 9 dic 2026)
+# Fuentes: Google (perfil Full Access 360 Exterior Cleaning), Yelp (Full Access Power Wash / Full Access Solar Wash),
+# Facebook (Full Access Solar Wash), Nextdoor, MapQuest. CONFIRMAR CON ERIK que esos perfiles son suyos antes de presentar.
+{"id": "encontramos", "fase": 0, "bloques": [
+  {"t": "encabezado", "kicker": "Lo que encontramos en internet", "titulo": "Sus clientes lo buscan", "acento": "y lo encuentran con tres nombres.",
+   "lead": "Antes de esta reunión buscamos su negocio como lo buscaría un cliente nuevo. Esto es lo que ve."},
+  {"t": "tarjetas", "cols": 2, "items": [
+     {"icono": "globe", "titulo": "Tres nombres, varios perfiles", "texto": "Full Access Power Wash, Full Access Solar Wash y Full Access 360 Exterior Cleaning, en Google, Yelp, Facebook y Nextdoor, con direcciones y teléfonos que no coinciden."},
+     {"icono": "star", "titulo": "Pocas reseñas, repartidas", "texto": "Entre 2 y 6 reseñas por perfil, con calificación distinta en cada uno. Con tan pocas, cada reseña pesa mucho, para bien y para mal."},
+     {"icono": "phone", "titulo": "Solo se agenda por teléfono", "texto": "No hay dónde pedir cotización ni apartar fecha. Si nadie contesta porque están arriba de un techo, el cliente sigue buscando."},
+     {"icono": "chart", "titulo": "La competencia ya junta reseñas", "texto": "En Stockton hay compañías de limpieza de paneles con más de 20 reseñas de 5 estrellas. El cliente nuevo compara eso primero."}]},
+  {"t": "nota", "tono": "resuelve", "texto": "**Lo bueno:** lo que hacen ya tiene clientes contentos; las reseñas hablan de buen trabajo con la malla y de llegar a tiempo. El sistema junta todo en un solo nombre, contesta cada llamada y le pide la reseña a cada cliente."},
 ]},
 # ───────────────────────────── EL VALOR
 {"id": "valor", "fase": 0, "bloques": [
@@ -137,10 +151,10 @@ PAGINAS = [
   {"t": "nota", "tono": "resuelve", "texto": "**Resuelve:** no saber qué toca hoy, quién va y a dónde, sin tener que preguntar ni revisar celulares."},
   {"t": "maqueta", "titulo": "La agenda de hoy · jueves",
    "columnas": ["Hora", "Trabajo", "Quién va", "Estado"], "estado_col": 3,
-   "filas": [["8:00 AM", "Servicio mensual · ventanas · Lodi", "Trabajador 1", "✓ Confirmada"],
-             ["10:30 AM", "Lavado de casa + driveway · Stockton", "Trabajador 2", "✓ Confirmada"],
-             ["1:00 PM", "Servicio anual · techo y canaletas · Galt", "Trabajador 1", "⏳ Sin confirmar"],
-             ["3:30 PM", "Estimado en sitio · Lodi", "Usted", "✓ Confirmada"]],
+   "filas": [["8:00 AM", "Plan cada 3 meses · 24 paneles · Lodi", "Trabajador 1", "✓ Confirmada"],
+             ["10:30 AM", "Lavado de techo (soft wash) · Stockton", "Trabajador 2", "✓ Confirmada"],
+             ["1:00 PM", "Malla contra palomas · 18 paneles · Galt", "Trabajador 1", "⏳ Sin confirmar"],
+             ["3:30 PM", "Estimado en sitio · techo de 2 pisos · Lodi", "Usted", "✓ Confirmada"]],
    "pie": "Cada trabajador ve solo sus trabajos. Usted ve los de todos."},
   {"t": "tarjetas", "cols": 3, "items": [
      {"icono": "mail", "titulo": "Confirma solo", "texto": "Al cliente le llega su cita con dos botones: Confirmo / Cambiar. Nadie tiene que llamar para confirmar."},
@@ -197,7 +211,7 @@ PAGINAS = [
    "pie": "Minutos después de colgar, ya está en su celular y en la agenda."},
   {"t": "tarjetas", "cols": 3, "items": [
      {"icono": "bot", "titulo": "Cómo habla el agente", "texto": "Dice que es un asistente automático, en inglés o español. Agenda y toma recados. No da precios."},
-     {"icono": "bell", "titulo": "Aviso de cliente nuevo", "texto": "Cada cliente nuevo le llega a usted por texto al momento, con nombre, ciudad y servicio."},
+     {"icono": "bell", "titulo": "Cliente nuevo, listo para cotizar", "texto": "El agente pregunta cuántos paneles son, de cuántos pisos es la casa y pide una foto por texto. A usted le llega todo junto."},
      {"icono": "swap", "titulo": "Su número sigue siendo suyo", "texto": "Se pasa al sistema con una autorización firmada por usted. Si algún día se va, se lo lleva."}]},
 ]},
 # ───────────────────────────── FASE 2 · 2 de 3 — seguimiento de llamadas
@@ -234,7 +248,7 @@ PAGINAS = [
                "Texto automático cuando una llamada no se contesta",
                "Lista de llamadas por regresar, con aviso a usted",
                "Cotización con seguimiento a los 2, 5 y 10 días",
-               "Aviso a su celular de cada cliente nuevo"]},
+               "El agente pide lo necesario para cotizar: paneles, pisos y foto"]},
   NOTAS_FASE,
 ]},
 # ───────────────────────────── FASE 3 · 1 de 2 — servicios mensuales y anuales
@@ -250,9 +264,9 @@ PAGINAS = [
      {"icono": "calendar-plus", "titulo": "Cae en la agenda", "texto": "Se le asigna al trabajador de esa zona. Nadie lo tuvo que agendar a mano."}]},
   {"t": "maqueta", "titulo": "Servicios fijos que tocan este mes",
    "columnas": ["Cliente", "Plan", "Le toca", "Estado"], "estado_col": 3,
-   "filas": [["Oficina dental · Galt", "Mensual · banquetas", "mar 3", "✓ Confirmada"],
-             ["Sra. Martínez · Lodi", "Cada 6 meses · ventanas", "jue 12", "✓ Confirmada"],
-             ["Sr. Johnson · Stockton", "Anual · lavado de casa", "lun 16", "⏳ Sin confirmar"]],
+   "filas": [["Bodega agrícola · Galt", "Cada 3 meses · 120 paneles", "mar 3", "✓ Confirmada"],
+             ["Sra. Martínez · Lodi", "Cada 6 meses · 24 paneles", "jue 12", "✓ Confirmada"],
+             ["Sr. Johnson · Stockton", "Anual · lavado de techo", "lun 16", "⏳ Sin confirmar"]],
    "pie": "Usted ve de un vistazo a quién le toca, quién ya confirmó y quién falta."},
 ]},
 # ───────────────────────────── FASE 3 · 2 de 2 — cierre
@@ -313,7 +327,7 @@ PAGINAS = [
   {"t": "flujo", "titulo": "Del trabajo al pago y a la reseña",
    "items": [
      {"icono": "map-pin", "titulo": "Vamos en camino", "texto": "Con un toque, al cliente le llega el aviso de que ya van para allá."},
-     {"icono": "camera", "titulo": "Antes y después", "texto": "Fotos desde el celular, guardadas con fecha en el trabajo correcto."},
+     {"icono": "camera", "titulo": "Antes y después", "texto": "Fotos con fecha en el trabajo correcto. Si ven nidos o palomas bajo los paneles, queda anotado para ofrecer la malla."},
      {"icono": "file-plus", "titulo": "Recibo con link para pagar", "texto": "Con su logo y el monto. El cliente paga con tarjeta desde su celular."},
      {"icono": "star", "titulo": "Reseña en Google", "texto": "Un agradecimiento con el link directo para dejar su reseña."}]},
   {"t": "tarjetas", "cols": 3, "items": [
@@ -332,6 +346,7 @@ PAGINAS = [
    "tiempo": "2 a 3 semanas, después de la Fase 1.",
    "incluye": ["Aviso \"vamos en camino\" al cliente",
                "Fotos de antes y después guardadas por trabajo",
+               "Aviso de nidos o palomas para ofrecer la malla protectora",
                "Recibo automático con link para pagar (Square o Stripe)",
                "Recordatorio de cobro y aviso de pago",
                "Petición de reseña en Google al terminar",
